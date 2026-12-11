@@ -1,5 +1,7 @@
 # Emdium
 
+<img src="assets/icon/emdium.svg" alt="Icono de Emdium: una bóveda verde con una E" width="96">
+
 **Secure Markdown Study Vault · Bóveda Markdown segura para estudiar**
 
 *Open any note. Run nothing.*
