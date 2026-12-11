@@ -27226,9 +27226,7 @@ texto",
         // El nombre que se propone al guardar sale del título.
         assert_eq!(app.document.suggested_stem(), "Otro tema");
         // Un archivo guardado conserva el nombre de su archivo.
-        app.document.path = r"C:
-otas\clase.md"
-            .to_string();
+        app.document.path = Path::new("notas").join("clase.md").display().to_string();
         app.document.source_identity = None;
         assert!(!app.document.is_untitled());
         assert_eq!(app.document.display_name(), "clase.md");
@@ -30897,6 +30895,10 @@ sin guardar",
     }
 
     #[test]
+    #[cfg_attr(
+        not(windows),
+        ignore = "las coordenadas suponen la barra propia de Windows"
+    )]
     fn las_barras_separan_documento_de_formato_y_navegacion() {
         assert_eq!(
             toolbar_action_at(30.0, 12.0, 900.0, DocumentMode::Reading),
