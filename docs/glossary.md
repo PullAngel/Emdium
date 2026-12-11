@@ -1,6 +1,6 @@
 # Glosario de ciberseguridad y QA
 
-Definiciones breves vinculadas a Visor MD. Los documentos técnicos deben seguir
+Definiciones breves vinculadas a Emdium. Los documentos técnicos deben seguir
 explicando cada concepto en contexto.
 
 ## Ciberseguridad
@@ -11,7 +11,7 @@ Algo que vale proteger: documentos, privacidad, disponibilidad o confianza.
 
 ### Allowlist
 
-Lista cerrada de lo permitido. Visor MD solo interpreta los nodos HTML que conoce
+Lista cerrada de lo permitido. Emdium solo interpreta los nodos HTML que conoce
 y trata el resto como texto.
 
 ### Attack surface

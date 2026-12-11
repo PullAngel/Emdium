@@ -1,4 +1,4 @@
-# Informe de QA manual de UI/UX: Visor MD
+# Informe de QA manual de UI/UX: Emdium
 
 Evaluación del 21 de noviembre de 2026 (prompt del 14 de noviembre). Todo lo reportado se observó en la app en ejecución (copia `qa`) y en la hoja de requerimientos. No se leyó código ni documentación del proyecto. Las capturas están en `C:\Dev\archivo\eval-ronda-6\qa\capturas\`.
 
@@ -26,7 +26,7 @@ Es una app con una identidad visual clara y coherente («Papel y tinta»), un mi
 
 ## 2. Alcance y entorno
 
-- **App:** Visor MD, copia `qa` con perfil limpio. Windows 10 (pantalla de 1366×738 al maximizar).
+- **App:** Emdium, copia `qa` con perfil limpio. Windows 10 (pantalla de 1366×738 al maximizar).
 - **Tamaños probados:** 1100×720, 640×480 y maximizada (1366×738).
 - **Temas:** noche y día, y los dos tamaños pequeños en ambos temas.
 - **Interacciones:** unas 160 (clics, hover, rueda, teclado, arrastres).

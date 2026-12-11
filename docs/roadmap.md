@@ -406,7 +406,7 @@ workspace, anotaciones y Obsidian, por lo que descubrirlo tarde sería costoso.
 - detección de cambios externos.
 
 La gestión destructiva de archivos, incluida una papelera, queda fuera de v2.0:
-Visor MD abre, edita y guarda solo bajo acciones explícitas, pero no organiza ni
+Emdium abre, edita y guarda solo bajo acciones explícitas, pero no organiza ni
 elimina contenido de la bóveda.
 
 ### Criterios de salida
@@ -534,5 +534,5 @@ gate de v2.0; primero se evalúa su utilidad antes de decidir su incorporación.
 - **Instalador de Windows:** reutiliza el mismo registro (`src/asociacion.rs`),
   ejecutado al instalar, y lo quita al desinstalar.
 - **Linux:** el paquete instala un `.desktop` con `MimeType=text/markdown;
-  text/plain;` y `Exec=visor-md %F` (varias rutas), y lo deja como lector con
-  `xdg-mime default visor-md.desktop text/markdown`.
+  text/plain;` y `Exec=emdium %F` (varias rutas), y lo deja como lector con
+  `xdg-mime default emdium.desktop text/markdown`.

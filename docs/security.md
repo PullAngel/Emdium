@@ -2,7 +2,7 @@
 
 ## Propósito
 
-Visor MD abre archivos que pueden provenir de Internet, repositorios, compañeros
+Emdium abre archivos que pueden provenir de Internet, repositorios, compañeros
 o una IA. Aunque Markdown parezca texto, puede contener rutas, enlaces, imágenes,
 HTML y estructuras diseñadas para explotar parsers o agotar recursos.
 
@@ -166,7 +166,7 @@ identidad de handle: un guardado seguro volverá a validar el destino y hará el
 reemplazo atómico en la misma frontera de filesystem.
 
 Antes de ese reemplazo, la implementación compara también los bytes completos
-del archivo con la versión base. Si cambió fuera de Visor MD, no escribe nada y
+del archivo con la versión base. Si cambió fuera de Emdium, no escribe nada y
 ofrece tres acciones explícitas: mantener la edición abierta, elegir una copia
 con otro destino o recargar la versión externa. La recarga primero escribe una
 recuperación local temporal; si esa recuperación falla, se cancela la recarga.
@@ -220,7 +220,7 @@ comprueba contención de nuevo justo antes de abrir el destino.
 
 ## Portapapeles
 
-El portapapeles es una frontera entre Visor MD y otras aplicaciones. `Ctrl+C`
+El portapapeles es una frontera entre Emdium y otras aplicaciones. `Ctrl+C`
 copia la selección visible y `Ctrl+Shift+C` copia la fuente Markdown de los
 bloques seleccionados. `Ctrl+V` y la acción visible de pegar pueden leer texto
 solamente en ese instante y colocarlo en el editor fuente activo. No existe
@@ -249,7 +249,7 @@ residual y necesita pruebas específicas de Windows y Linux.
 Confiar en una bóveda permite acceder a archivos locales dentro de una raíz
 delimitada para índice, navegación y recursos relativos.
 
-Un wikilink no es una ruta capaz por sí mismo. Visor MD lo resuelve primero
+Un wikilink no es una ruta capaz por sí mismo. Emdium lo resuelve primero
 contra el índice de la raíz concedida; una coincidencia por ruta exacta o por
 nombre único puede abrirse, mientras que una nota ausente o dos nombres iguales
 se muestran como bloqueo visible. El destino final pasa igualmente por la VFS
@@ -400,7 +400,7 @@ conserva la edición, historial y recuperación locales. Esta comprobación no
 instala observadores de carpetas ni sigue rutas provenientes del documento.
 
 Que el destino desaparezca, deje de ser un archivo normal o pierda permiso de
-lectura es distinto de un cambio de contenido. Visor MD no interpreta ese
+lectura es distinto de un cambio de contenido. Emdium no interpreta ese
 estado como permiso para recrear ni reemplazar la ruta original: conserva la
 fuente local, ofrece **Guardar una copia** de forma explícita y permite mantener
 la edición abierta. El aviso modal se muestra una vez por baseline para no
@@ -450,7 +450,7 @@ Windows ni el cifrado (tarea 13.9, opcional, que exige `unsafe` en un módulo
 aparte).
 
 Entre ventanas (un proceso por ventana) los mensajes son archivos pequeños en
-`%LOCALAPPDATA%\VisorMD\buzon\<pid>\`, de la misma persona, acotados en
+`%LOCALAPPDATA%\Emdium\buzon\<pid>\`, de la misma persona, acotados en
 tamaño y cantidad; las rutas que traen se abren como si vinieran de la línea de
 comandos y un nombre de traspaso solo se acepta con 32 dígitos hexadecimales,
 nunca como ruta. Una pestaña sin guardar viaja como un traspaso con el mismo
@@ -492,7 +492,7 @@ advertencia que distingue conservar la protección de asumir el riesgo. Con la
 protección desactivada, cerrar cambios sigue requiriendo confirmación clara y
 no finge que existe una copia recuperable.
 
-Al pedir cerrar con cambios pendientes, Visor MD fuerza una escritura de esa
+Al pedir cerrar con cambios pendientes, Emdium fuerza una escritura de esa
 recuperación antes de ofrecer el cierre. Si falla, mantiene la ventana abierta.
 El diálogo explica que la copia no está cifrada y que la restauración posterior
 es explícita. Este control evita una pérdida silenciosa, pero no reemplaza un

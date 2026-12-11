@@ -1,4 +1,4 @@
-# Informe de QA manual de UI/UX: Visor MD
+# Informe de QA manual de UI/UX: Emdium
 
 Fecha de la evaluación: 21/11/2026 (prompt de la ronda del 14/11/2026). Evaluadora: QA manual de UI/UX. Fuentes: la hoja de requerimientos y la app en ejecución. No se leyó código ni documentación.
 
@@ -6,7 +6,7 @@ Fecha de la evaluación: 21/11/2026 (prompt de la ronda del 14/11/2026). Evaluad
 
 **Calificación UX: 7,5 / 10.**
 
-Visor MD tiene una identidad visual coherente («Papel y tinta»). Los dos temas se leen bien y los menús, diálogos y avisos son legibles y están en español. El diálogo de cierre es claro y Esc elige la opción segura. La paleta de acciones, el copiar con confirmación y el resaltado de enlaces rotos son aciertos reales. Los problemas se concentran en tres zonas. Una es el descubrimiento: iconos sin texto y tooltips que aparecen lejos del puntero. Otra es el feedback: el estado de «pulsado» casi no se ve y la confirmación de Copiar dura menos de un segundo. La tercera es la coherencia: los interruptores se escriben de varias maneras y las cuentas de palabras y caracteres cambian según el modo.
+Emdium tiene una identidad visual coherente («Papel y tinta»). Los dos temas se leen bien y los menús, diálogos y avisos son legibles y están en español. El diálogo de cierre es claro y Esc elige la opción segura. La paleta de acciones, el copiar con confirmación y el resaltado de enlaces rotos son aciertos reales. Los problemas se concentran en tres zonas. Una es el descubrimiento: iconos sin texto y tooltips que aparecen lejos del puntero. Otra es el feedback: el estado de «pulsado» casi no se ve y la confirmación de Copiar dura menos de un segundo. La tercera es la coherencia: los interruptores se escriben de varias maneras y las cuentas de palabras y caracteres cambian según el modo.
 
 **Los 5 problemas principales**
 
@@ -22,7 +22,7 @@ Visor MD tiene una identidad visual coherente («Papel y tinta»). Los dos temas
 
 ## 2. Alcance y entorno
 
-- App: Visor MD, ejecutable `qa.exe`, perfil limpio, controlada solo con `ui.ps1`.
+- App: Emdium, ejecutable `qa.exe`, perfil limpio, controlada solo con `ui.ps1`.
 - Tamaños probados: 1100×720 (principal), 640×480 (mínimo) y ventana maximizada (1366×738 capturados, la pantalla disponible).
 - Temas: noche (inicio y mayor parte de la sesión) y día. Se cambió con el botón de la barra superior.
 - Material usado: carpeta `apuntes\` (`historia.md`, `inicio.md`, `manual-largo.md`, `biologia\celula.md`, `biologia\fotosintesis.md`).
@@ -82,7 +82,7 @@ Visor MD tiene una identidad visual coherente («Papel y tinta»). Los dos temas
 | 7 | Flexibilidad y eficiencia | 4 | Atajos, paleta, menú contextual, índice flotante, tipeo para buscar. | Atajos inverificables aquí; la paleta no muestra los atajos de todas las acciones. |
 | 8 | Diseño estético y minimalista | 4 | «Papel y tinta» coherente, mucho aire, jerarquía clara en la lectura. | La barra de herramientas muestra 12+ iconos más 5 menús más pestañas; en el editor cada línea es una caja con fondo. |
 | 9 | Ayuda con los errores | 3 | «Enfocá un enlace con Tab antes de abrirlo»; «No hay documentos sin guardar para recuperar». | «La búsqueda cubre solo parte del contenido» alarma sin explicar; el campo de búsqueda con «sin resultados» no sugiere nada. |
-| 10 | Ayuda y documentación | 3 | Bienvenida con tres acciones y una frase sobre los modos. | No hay ayuda de Markdown ni tour; la bienvenida desaparece al abrir un archivo y no se puede volver a ver; «Configurar» y «Abrir tus archivos .md con Visor MD» son poco claros. |
+| 10 | Ayuda y documentación | 3 | Bienvenida con tres acciones y una frase sobre los modos. | No hay ayuda de Markdown ni tour; la bienvenida desaparece al abrir un archivo y no se puede volver a ver; «Configurar» y «Abrir tus archivos .md con Emdium» son poco claros. |
 
 ## 5. Hallazgos
 

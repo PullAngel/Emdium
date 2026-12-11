@@ -2,7 +2,7 @@
 
 ## Propósito y alcance
 
-Visor MD v2 es una aplicación nativa para leer y editar Markdown y otros
+Emdium es una aplicación nativa para leer y editar Markdown y otros
 archivos de texto inerte. Debe sentirse inmediata como un editor de texto
 simple, ofrecer lectura editorial y permitir trabajar con documentos producidos
 por IA, estudio y bóvedas existentes de Obsidian.
@@ -34,7 +34,7 @@ esenciales para alcanzar una cifra.
 El propietario dirige el producto. Estudia redes y ciberseguridad y quiere
 aprender durante el desarrollo. Explicar seguridad y QA con rigor en lenguaje
 natural: definir jerga cuando ayude, conectar conceptos con riesgos, pruebas o
-ejemplos de Visor MD y separar hechos medidos, inferencias y preferencias.
+ejemplos de Emdium y separar hechos medidos, inferencias y preferencias.
 
 Los agentes deben cuestionar decisiones que contradigan estos principios,
 explicar alternativas y señalar qué es difícil de revertir. Trabajar con

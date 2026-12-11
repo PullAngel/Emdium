@@ -7,7 +7,9 @@
 //! ruta de destino.
 
 /// Primera línea de todo archivo. La versión va al final.
-const MAGIC: &str = "VISORMD-RECOVERY";
+const MAGIC: &str = "EMDIUM-RECOVERY";
+/// Firma de las copias hechas cuando el programa se llamaba Visor MD.
+const MAGIC_ANTERIOR: &str = "VISORMD-RECOVERY";
 const VERSION: u32 = 1;
 /// La cabecera nunca supera esto; un archivo con una más larga se rechaza.
 pub(crate) const MAX_HEADER_BYTES: usize = 4096;
@@ -32,7 +34,7 @@ pub(crate) struct EntryMeta {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum DecodeError {
-    /// No empieza con la firma de Visor MD.
+    /// No empieza con la firma de Emdium.
     NotARecovery,
     /// La versión es más nueva que la que entiende esta aplicación: se
     /// conserva sin tocarla.
@@ -100,7 +102,7 @@ pub(crate) fn encode(meta: &EntryMeta, body: &str) -> Vec<u8> {
 pub(crate) fn decode_header(bytes: &[u8]) -> Result<Header, DecodeError> {
     let window = &bytes[..bytes.len().min(MAX_HEADER_BYTES + 2)];
     let end = window.windows(2).position(|pair| pair == b"\n\n").ok_or(
-        if bytes.starts_with(MAGIC.as_bytes()) {
+        if bytes.starts_with(MAGIC.as_bytes()) || bytes.starts_with(MAGIC_ANTERIOR.as_bytes()) {
             DecodeError::BadHeader
         } else {
             DecodeError::NotARecovery
@@ -111,6 +113,7 @@ pub(crate) fn decode_header(bytes: &[u8]) -> Result<Header, DecodeError> {
     let first = lines.next().ok_or(DecodeError::NotARecovery)?;
     let version = first
         .strip_prefix(MAGIC)
+        .or_else(|| first.strip_prefix(MAGIC_ANTERIOR))
         .and_then(|rest| rest.strip_prefix(' '))
         .ok_or(DecodeError::NotARecovery)?
         .trim()
@@ -177,6 +180,13 @@ mod pruebas {
     }
 
     #[test]
+    fn una_copia_hecha_como_visor_md_se_sigue_leyendo() {
+        let nueva = String::from_utf8(encode(&meta(), "texto")).unwrap();
+        let vieja = nueva.replacen(MAGIC, MAGIC_ANTERIOR, 1);
+        assert_eq!(decode(vieja.as_bytes(), 1 << 20).unwrap().1, "texto");
+    }
+
+    #[test]
     fn el_crc32_coincide_con_el_valor_conocido() {
         assert_eq!(crc32(b"123456789"), 0xCBF4_3926);
         assert_eq!(crc32(b""), 0);
@@ -226,25 +236,25 @@ mod pruebas {
             DecodeError::NotARecovery
         );
         assert_eq!(decode_header(b"").unwrap_err(), DecodeError::NotARecovery);
-        let futura = b"VISORMD-RECOVERY 7\nbody_len: 0\nbody_crc32: 0\n\n";
+        let futura = b"EMDIUM-RECOVERY 7\nbody_len: 0\nbody_crc32: 0\n\n";
         assert_eq!(
             decode_header(futura).unwrap_err(),
             DecodeError::UnsupportedVersion(7)
         );
         // Sin el fin de cabecera, o con una cabecera sin largo, es dañada.
         assert_eq!(
-            decode_header(b"VISORMD-RECOVERY 1\ntitle: x").unwrap_err(),
+            decode_header(b"EMDIUM-RECOVERY 1\ntitle: x").unwrap_err(),
             DecodeError::BadHeader
         );
         assert_eq!(
-            decode_header(b"VISORMD-RECOVERY 1\ntitle: x\n\n").unwrap_err(),
+            decode_header(b"EMDIUM-RECOVERY 1\ntitle: x\n\n").unwrap_err(),
             DecodeError::BadHeader
         );
     }
 
     #[test]
     fn una_cabecera_enorme_se_rechaza_y_los_valores_se_acotan() {
-        let mut enorme = b"VISORMD-RECOVERY 1\n".to_vec();
+        let mut enorme = b"EMDIUM-RECOVERY 1\n".to_vec();
         enorme.extend(std::iter::repeat_n(b'a', MAX_HEADER_BYTES * 2));
         assert!(decode_header(&enorme).is_err());
 

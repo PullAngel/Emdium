@@ -1,4 +1,4 @@
-# Informe de usabilidad: Visor MD (Lucía, ronda 3)
+# Informe de usabilidad: Emdium (Lucía, ronda 3)
 
 Capturas en `C:\Dev\archivo\eval-ronda-3\usuario\capturas\` (t0.png, t1.png, etc.).
 Las "acciones" cuentan cada clic, escritura, rueda o tecla; no cuentan las capturas ni el `answer` que prepara el diálogo de archivos.
@@ -16,11 +16,11 @@ Las "acciones" cuentan cada clic, escritura, rueda o tecla; no cuentan las captu
 
 ## 2. Primera impresión (test de 5 segundos, t0.png)
 
-- **¿Qué es esta app?** "Es como un Word para apuntes, con una pantalla de bienvenida. Dice Visor MD y habla de apuntes."
+- **¿Qué es esta app?** "Es como un Word para apuntes, con una pantalla de bienvenida. Dice Emdium y habla de apuntes."
 - **¿Qué se puede hacer?** Abrir una carpeta de apuntes, abrir un archivo o crear un apunte nuevo. Arriba hay botones de Leer, Editar y Comparar, y una barra con negrita, cursiva, etc.
 - **¿Qué me llama la atención?** Los tres botones grandes con atajos al costado. El fondo oscuro verde es lindo. La barra de iconos de formato se parece a la de Word.
 - **¿Qué no entiendo?** "Leer, Editar, Comparar: ¿en qué se diferencian?" El texto de abajo lo explica ("Comparar muestra las dos cosas lado a lado"), pero "las dos cosas" no queda claro. Tampoco entiende los iconos sueltos (la H con una raya, el de enlace, el de `<>`) ni "Estudio". Piensa: "Markdown, ¿eso qué es?", y lo dice el link de abajo.
-- Lucía no pulsó "Abrir tus archivos .md con Visor MD · Configurar": parecía un enlace de configuración del sistema.
+- Lucía no pulsó "Abrir tus archivos .md con Emdium · Configurar": parecía un enlace de configuración del sistema.
 
 ## 3. Tabla de tareas
 

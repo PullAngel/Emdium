@@ -764,7 +764,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("el reloj es válido")
             .as_nanos();
-        let root = std::env::temp_dir().join(format!("visor-md-workspace-{nonce}"));
+        let root = std::env::temp_dir().join(format!("emdium-workspace-{nonce}"));
         fs::create_dir_all(root.join("clases")).expect("se crea la fixture");
         fs::create_dir_all(root.join(".obsidian")).expect("se crea metadato ajeno");
         fs::write(
@@ -783,7 +783,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("el reloj es válido")
             .as_nanos();
-        let root = std::env::temp_dir().join(format!("visor-md-workspace-scale-{nonce}"));
+        let root = std::env::temp_dir().join(format!("emdium-workspace-scale-{nonce}"));
         let body = "á".repeat(body_bytes / "á".len());
         for index in 0..note_count {
             let directory = root.join(format!("materia-{:02}", index % 8));
@@ -961,7 +961,7 @@ mod tests {
 
         let root = fixture_root();
         let outside = std::env::temp_dir().join(format!(
-            "visor-md-workspace-outside-{}",
+            "emdium-workspace-outside-{}",
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .expect("el reloj es válido")

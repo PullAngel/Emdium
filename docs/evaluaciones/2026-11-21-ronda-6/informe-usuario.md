@@ -1,4 +1,4 @@
-# Informe de usabilidad - Visor MD (Lucía, ronda 6)
+# Informe de usabilidad - Emdium (Lucía, ronda 6)
 
 Participante simulada: Lucía, 21 años, 2.º año de Biología. Ventana de 1280x720, copia `usuario`. Capturas en `C:\Dev\archivo\eval-ronda-6\usuario\capturas\`. Los límites de la herramienta (sin mayúsculas ni tildes, alguna tecla perdida al tipear, sin Ctrl/Shift) no se cuentan como problemas de la app. Un ejemplo: en el resumen quedó «importrtante» por una tecla perdida.
 
@@ -16,7 +16,7 @@ Participante simulada: Lucía, 21 años, 2.º año de Biología. Ventana de 1280
 ## 2. Primera impresión (test de 5 segundos)
 
 Captura: `capturas\00-inicio.png`.
-- **¿Qué es?** «Un programa para leer y escribir apuntes, parecido a un Word simple. Dice "Bienvenida a Visor MD".»
+- **¿Qué es?** «Un programa para leer y escribir apuntes, parecido a un Word simple. Dice "Bienvenida a Emdium".»
 - **¿Qué se puede hacer?** Abrir una carpeta de apuntes, abrir un archivo, crear un apunte nuevo. Hay botones Leer / Editar / Comparar.
 - **Lo que llama la atención:** las tres tarjetas grandes de inicio, el tema oscuro verde y las barras llenas de iconos.
 - **Lo que no entiende:** «Markdown», «Comparar», «Estudio», la fila de iconos sin nombre, y la frase «Editar abre su Markdown». Tampoco qué es `Ctrl+Shift+O`.

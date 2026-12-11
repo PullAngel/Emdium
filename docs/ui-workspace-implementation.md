@@ -9,7 +9,7 @@ evidencia necesarias para alcanzarlo sin improvisar durante cada cambio.
 
 ## Resultado acordado
 
-Visor MD usa el workspace refinado del concepto C. El estado normal sigue siendo
+Emdium usa el workspace refinado del concepto C. El estado normal sigue siendo
 un documento grande. Cuando la persona abre navegación o una bóveda aparece una
 columna completa a la izquierda; cuando divide, cada hoja conserva documento,
 modo y foco propios.
@@ -22,7 +22,7 @@ Cada tema muestra la misma arquitectura y los mismos estados:
   puro ni acentos de neón.
 
 El mockup es referencia de jerarquía, no una orden de copiar texto defectuoso ni
-funciones que Visor MD no tenga.
+funciones que Emdium no tenga.
 
 ## Requisitos trazables
 

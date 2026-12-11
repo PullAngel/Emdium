@@ -221,7 +221,7 @@ fn la_prueba_de_lenguaje_detecta_lo_que_debe() {
     assert!(!problemas("x", "No se pudo: elige otra").is_empty());
     assert!(!problemas("x", "Copiar como TSV").is_empty());
     // Un verbo en tercera persona dentro de una frase no se confunde.
-    assert!(problemas("x", "Visor MD guarda una copia").is_empty());
+    assert!(problemas("x", "Emdium guarda una copia").is_empty());
     assert!(problemas("x", "La recuperación sigue activa").is_empty());
 }
 

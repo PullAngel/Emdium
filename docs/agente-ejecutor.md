@@ -36,7 +36,7 @@ en ese plan (D-01 a D-28). Esta guía dice **cómo trabajar**.
 
 5. **Visual**, si la tarea cambia el dibujo y la fase 2 ya está hecha:
    - correr `cargo test visual`;
-   - si falla a propósito, `VISOR_BLESS=1 cargo test visual` y revisar con
+   - si falla a propósito, `EMDIUM_BLESS=1 cargo test visual` y revisar con
      `kompari review tests/visual/referencia target/visual/actual`;
    - no aprobar referencias sin mirarlas.
 6. **Commit y push** en `main`:
@@ -57,7 +57,7 @@ en ese plan (D-01 a D-28). Esta guía dice **cómo trabajar**.
    ```
 
 2. Capturas en vivo con [`scripts/evaluacion/`](../scripts/evaluacion/README.md):
-   - con la build normal: copiar `target/release/visor-md.exe` como
+   - con la build normal: copiar `target/release/emdium.exe` como
      `<carpeta>/prueba/prueba.exe`;
    - comandos `launch`, `click`, `shot`, etc.;
    - si la tarea necesita abrir archivos sin diálogo, usar la build de
@@ -74,8 +74,8 @@ en ese plan (D-01 a D-28). Esta guía dice **cómo trabajar**.
    ```
 
 5. Ejecutable para el propietario: copiar el release a
-   `C:\Dev\archivo\visor-md-v2-ejecutable\VisorMD-v2.exe`, renombrando antes el
-   anterior a `VisorMD-v2-anterior-AAAA-MM-DD.exe`.
+   `C:\Dev\archivo\visor-md-v2-ejecutable\Emdium.exe`, renombrando antes el
+   anterior a `Emdium-anterior-AAAA-MM-DD.exe`.
 6. Actualizar «Estado» del plan: marcar la fase hecha y activar la siguiente
    según «Secuencia».
 7. Avisarle al propietario en 5 a 8 líneas qué puede probar y qué no se
@@ -87,7 +87,7 @@ en ese plan (D-01 a D-28). Esta guía dice **cómo trabajar**.
   `SetCursorPos`). Solo `scripts/evaluacion/ui.ps1`, que usa mensajes de
   ventana.
 - Solo cerrar procesos con el nombre de tu propia copia (`prueba`, `qa`,
-  `usuario`); nunca `VisorMD-v2`, que puede ser del propietario.
+  `usuario`); nunca `Emdium` ni `VisorMD-v2`, que puede ser del propietario.
 - No pulsar enlaces web en pruebas: abren el navegador real.
 - El portapapeles es el real: probar Copiar solo cuando la tarea lo pida.
 
@@ -183,6 +183,6 @@ absoluta de la carpeta de trabajo de la evaluación.
   después de un clic o de Enter. No es un defecto de la app; repetir con
   pausas.
 - **Pruebas de imagen.** Si un cambio visual es deliberado:
-  `VISOR_BLESS=1 cargo test visual`, mirar las imágenes nuevas con la
+  `EMDIUM_BLESS=1 cargo test visual`, mirar las imágenes nuevas con la
   herramienta de lectura de imágenes y comitearlas con el cambio. Solo
   cambian las imágenes de las escenas afectadas.

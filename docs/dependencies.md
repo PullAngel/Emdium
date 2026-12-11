@@ -6,7 +6,7 @@ reemplaza una SBOM ni convierte una auditoría puntual en garantía permanente.
 ## Reproducibilidad del SBOM en CI
 
 La revisión del 21 de octubre de 2026 detectó que el job Windows del
-[checkpoint `90ca7e3`](https://github.com/PullAngel/visor-md-v2/actions/runs/35540860308)
+[checkpoint `90ca7e3`](https://github.com/PullAngel/Emdium/actions/runs/35540860308)
 fallaba en `generate-sbom.ps1 -Check`, después de superar formato, Clippy y
 pruebas. El inventario regenerado localmente coincide con el versionado: 292
 componentes externos, sin diferencias de componentes ni relaciones.
@@ -39,7 +39,7 @@ La primera parte del Sprint B incorpora tres dependencias directas, aún en
 validación de cadena de suministro y presupuesto release:
 
 - `atomicwrites 0.4.4` crea el temporal junto al destino, sincroniza el archivo
-  y lo reemplaza atómicamente. Visor MD además compara los bytes completos de
+  y lo reemplaza atómicamente. Emdium además compara los bytes completos de
   la versión abierta antes de invocarlo; por tanto un conflicto externo no se
   sobrescribe por accidente.
 - `ropey 1.6.1` es el buffer UTF-8 del editor. La frontera pública continúa
@@ -57,7 +57,7 @@ escritura no atómica ni por una UI que exponga rutas arbitrarias.
 ### Medición inicial del 27 de agosto de 2026
 
 Con `atomicwrites`, `rfd` y `ropey` resueltos en el lockfile, el build release
-Windows produjo inicialmente `visor-md.exe` de 3.144.704 bytes (3,00 MiB). El
+Windows produjo inicialmente `emdium.exe` de 3.144.704 bytes (3,00 MiB). El
 checkpoint posterior de wikilinks y callouts produjo 3.202.048 bytes (3,05 MiB);
 la diferencia proviene de código propio y no de una dependencia nueva. `cargo audit`
 revisó 286 paquetes: cero vulnerabilidades conocidas y la misma advertencia
@@ -69,11 +69,11 @@ la validación de estas dependencias.
 
 La rama de recuperación incorpora `arboard 3.6.1` con
 `default-features = false`. Es una dependencia directa, publicada bajo
-`MIT OR Apache-2.0`; su API usada por Visor MD es `Clipboard::new`, `set_text`
+`MIT OR Apache-2.0`; su API usada por Emdium es `Clipboard::new`, `set_text`
 y `get_text` tras un atajo o acción de menú explícita de la persona.
 
 Las funciones por defecto de `arboard` incluirían imágenes y sus decodificadores.
-Se mantienen desactivadas: Visor MD no lee ni escribe imágenes al portapapeles.
+Se mantienen desactivadas: Emdium no lee ni escribe imágenes al portapapeles.
 El lockfile agrega ocho paquetes para atender los portapapeles de las plataformas
 soportadas, incluidos `clipboard-win` en Windows y bibliotecas Objective-C para
 macOS futuro. El `cargo audit` posterior inspeccionó 279 paquetes: no encontró

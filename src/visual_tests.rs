@@ -1,7 +1,7 @@
 //! Pruebas de imagen de referencia. Cada escena se dibuja sin ventana y se
 //! compara píxel a píxel con una imagen guardada en `tests/visual/referencia/`.
 //! Un cambio visual involuntario rompe la prueba; uno deliberado se aprueba con
-//! `VISOR_BLESS=1 cargo test visual` y se revisa con `kompari`.
+//! `EMDIUM_BLESS=1 cargo test visual` y se revisa con `kompari`.
 //!
 //! Solo se usan las fuentes embebidas, de modo que el resultado no depende de
 //! las fuentes instaladas. Las imágenes se generaron en Windows; en otras
@@ -156,7 +156,7 @@ fn mosaico_soltar(app: &mut App) {
 /// Un enlace web (con ↗), una nota que existe y otra que no (subrayado
 /// punteado), con una carpeta de apuntes que solo tiene la primera.
 fn enlaces(app: &mut App) {
-    let carpeta = std::env::temp_dir().join("visor-md-escena-enlaces");
+    let carpeta = std::env::temp_dir().join("emdium-escena-enlaces");
     std::fs::create_dir_all(&carpeta).expect("se crea la carpeta");
     std::fs::write(
         carpeta.join("existe.md"),
@@ -180,7 +180,7 @@ La guía está en [la documentación](https://www.ejemplo.org/guia), sigue en [[
 /// El árbol de notas de una carpeta con subcarpetas, una de ellas cerrada, y la
 /// nota abierta elegida.
 fn arbol_de_notas(app: &mut App) {
-    let carpeta = std::env::temp_dir().join("visor-md-escena-arbol");
+    let carpeta = std::env::temp_dir().join("emdium-escena-arbol");
     for relativa in [
         "biologia/celula.md",
         "biologia/fotosintesis.md",
@@ -573,7 +573,7 @@ fn guardar(pixmap: &Pixmap, ruta: &Path) {
 #[test]
 #[cfg_attr(not(windows), ignore = "las referencias se generaron en Windows")]
 fn las_escenas_coinciden_con_su_imagen_de_referencia() {
-    let aprobar = std::env::var_os("VISOR_BLESS").is_some();
+    let aprobar = std::env::var_os("EMDIUM_BLESS").is_some();
     let referencias = raiz().join("tests/visual/referencia");
     let actuales = raiz().join("target/visual/actual");
     let diferencias = raiz().join("target/visual/diff");
@@ -592,7 +592,7 @@ fn las_escenas_coinciden_con_su_imagen_de_referencia() {
                 let Ok(esperado) = Pixmap::load_png(&referencia) else {
                     guardar(&actual, &actuales.join(&nombre));
                     fallos.push(format!(
-                        "{nombre}: falta la referencia (VISOR_BLESS=1 cargo test visual)"
+                        "{nombre}: falta la referencia (EMDIUM_BLESS=1 cargo test visual)"
                     ));
                     continue;
                 };

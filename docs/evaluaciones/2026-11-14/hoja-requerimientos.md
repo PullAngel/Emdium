@@ -1,6 +1,6 @@
-# Visor MD · Hoja de requerimientos para QA (versión de prueba)
+# Emdium · Hoja de requerimientos para QA (versión de prueba)
 
-**Producto.** Visor MD es una aplicación de escritorio para leer y editar
+**Producto.** Emdium es una aplicación de escritorio para leer y editar
 documentos Markdown (`.md`), pensada para estudiar y tomar apuntes.
 Prioridades: es liviana, segura por defecto y tiene una lectura cómoda.
 

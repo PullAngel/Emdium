@@ -1,4 +1,4 @@
-//! Asociación de archivos con Visor MD (D-34).
+//! Asociación de archivos con Emdium (D-34).
 //!
 //! En Windows registra el programa en «Abrir con» para las extensiones que la
 //! persona elija, solo bajo su usuario (`HKCU`), llamando a
@@ -7,7 +7,7 @@
 //! programa se declare el predeterminado: después se abre
 //! `ms-settings:defaultapps` y la persona confirma.
 //!
-//! La prueba usa la raíz `HKCU\Software\VisorMDPrueba`, nunca el registro real.
+//! La prueba usa la raíz `HKCU\Software\EmdiumPrueba`, nunca el registro real.
 
 use std::io::{Error, ErrorKind};
 use std::path::Path;
@@ -18,7 +18,9 @@ pub(crate) const TEXT: [&str; 1] = [".txt"];
 pub(crate) const OTHER: [&str; 5] = [".json", ".yaml", ".yml", ".toml", ".csv"];
 
 /// Nombre del tipo de documento que se registra.
-pub(crate) const PROG_ID: &str = "VisorMD.Document";
+pub(crate) const PROG_ID: &str = "Emdium.Document";
+/// El que se registraba como Visor MD: se limpia al registrar o quitar.
+const PROG_ID_ANTERIOR: &str = "VisorMD.Document";
 
 /// Una raíz de claves de clases de archivos del registro.
 #[derive(Clone, Debug)]
@@ -33,7 +35,7 @@ impl Root {
     /// La de las pruebas: un rincón propio, lejos de las asociaciones reales.
     #[cfg(test)]
     pub(crate) fn test() -> Self {
-        Self(r"HKCU\Software\VisorMDPrueba\Classes".to_string())
+        Self(r"HKCU\Software\EmdiumPrueba\Classes".to_string())
     }
 
     fn key(&self, tail: &str) -> String {
@@ -164,7 +166,7 @@ mod sistema {
     }
 }
 
-/// Registra Visor MD en «Abrir con» para las extensiones dadas y lo verifica.
+/// Registra Emdium en «Abrir con» para las extensiones dadas y lo verifica.
 pub(crate) fn register(root: &Root, exe: &Path, extensions: &[&str]) -> Result<(), Error> {
     let command = command_for(exe)?;
     if let Some(unknown) = extensions.iter().find(|ext| !is_known_extension(ext)) {
@@ -173,7 +175,7 @@ pub(crate) fn register(root: &Root, exe: &Path, extensions: &[&str]) -> Result<(
             format!("extensión no admitida: {unknown}"),
         ));
     }
-    sistema::add_value(&root.key(PROG_ID), None, "REG_SZ", "Documento de Visor MD")?;
+    sistema::add_value(&root.key(PROG_ID), None, "REG_SZ", "Documento de Emdium")?;
     sistema::add_value(
         &root.key(&format!(r"{PROG_ID}\shell\open\command")),
         None,
@@ -194,10 +196,12 @@ pub(crate) fn register(root: &Root, exe: &Path, extensions: &[&str]) -> Result<(
             return Err(Error::other(format!("no quedó registrada {extension}")));
         }
     }
+    // Para no dejar dos entradas en «Abrir con». Si falla, la nueva ya quedó.
+    let _ = quitar(root, PROG_ID_ANTERIOR, extensions);
     Ok(())
 }
 
-/// `true` si Visor MD figura en «Abrir con» para esa extensión.
+/// `true` si Emdium figura en «Abrir con» para esa extensión.
 pub(crate) fn is_registered(root: &Root, extension: &str) -> bool {
     is_known_extension(extension)
         && sistema::has_value(&root.key(&format!(r"{extension}\OpenWithProgids")), PROG_ID)
@@ -212,13 +216,18 @@ pub(crate) fn registered_command(root: &Root) -> Option<String> {
 
 /// Quita el registro de las extensiones dadas y el tipo de documento.
 pub(crate) fn unregister(root: &Root, extensions: &[&str]) -> Result<(), Error> {
+    quitar(root, PROG_ID_ANTERIOR, extensions)?;
+    quitar(root, PROG_ID, extensions)
+}
+
+fn quitar(root: &Root, prog_id: &str, extensions: &[&str]) -> Result<(), Error> {
     for extension in extensions {
         if !is_known_extension(extension) {
             continue;
         }
-        sistema::delete_value(&root.key(&format!(r"{extension}\OpenWithProgids")), PROG_ID)?;
+        sistema::delete_value(&root.key(&format!(r"{extension}\OpenWithProgids")), prog_id)?;
     }
-    sistema::delete_key(&root.key(PROG_ID))
+    sistema::delete_key(&root.key(prog_id))
 }
 
 /// Abre la pantalla de aplicaciones predeterminadas de Windows, donde la
@@ -237,7 +246,7 @@ mod pruebas {
                 .join("System32")
                 .join("reg.exe"),
         )
-        .args(["delete", r"HKCU\Software\VisorMDPrueba", "/f"])
+        .args(["delete", r"HKCU\Software\EmdiumPrueba", "/f"])
         .output();
     }
 
@@ -245,7 +254,7 @@ mod pruebas {
     fn registrar_se_lee_de_vuelta_y_se_quita_sin_tocar_el_registro_real() {
         limpiar();
         let raiz = Root::test();
-        let exe = Path::new(r"C:\Programas de prueba\VisorMD.exe");
+        let exe = Path::new(r"C:\Programas de prueba\Emdium.exe");
         assert!(!is_registered(&raiz, ".md"));
         register(&raiz, exe, &MARKDOWN).expect("se registra");
         for extension in MARKDOWN {
@@ -253,7 +262,7 @@ mod pruebas {
         }
         assert!(!is_registered(&raiz, ".txt"), "solo las pedidas");
         let comando = registered_command(&raiz).expect("el comando se lee de vuelta");
-        assert!(comando.contains("VisorMD.exe"), "{comando}");
+        assert!(comando.contains("Emdium.exe"), "{comando}");
         unregister(&raiz, &MARKDOWN).expect("se quita");
         assert!(!is_registered(&raiz, ".md"));
         assert!(registered_command(&raiz).is_none());
@@ -279,9 +288,9 @@ mod pruebas_comunes {
     #[test]
     fn el_comando_cita_el_programa_y_el_archivo() {
         let comando = command_for(Path::new(if cfg!(windows) {
-            r"C:\x\VisorMD.exe"
+            r"C:\x\Emdium.exe"
         } else {
-            "/x/VisorMD"
+            "/x/Emdium"
         }))
         .unwrap();
         assert!(comando.starts_with('"') && comando.ends_with(r#""%1""#));

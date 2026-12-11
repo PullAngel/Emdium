@@ -54,7 +54,7 @@ de libro azul en «## Fotosíntesis».
 |---|---|
 | (a) Marca en línea | `La ==mitocondria produce ATP== mediante…` · `<mark>mitocondria…</mark>` · `<span class="hl-amarillo">…</span>` |
 | (b) Comentario HTML en el cuerpo | `La <!--a1{-->mitocondria produce ATP<!--}a1--> mediante…` |
-| (c1) Bloque final, comentario HTML | cuerpo intacto + al final `<!-- visor-md:anotaciones v1 … -->` |
+| (c1) Bloque final, comentario HTML | cuerpo intacto + al final `<!-- emdium:anotaciones v1 … -->` |
 | (c2) Bloque final, referencias ocultas | cuerpo intacto + al final `[//]: # ("{…json…}")`, una por línea |
 | (d) Front matter YAML | al principio: `---` / `anotaciones:` / `  - cita: …` / `---` |
 | (e) Notas al pie | `La mitocondria produce ATP[^a1] …` + `[^a1]: subrayado amarillo` |
@@ -129,7 +129,7 @@ Por qué es la ingeniosa y no solo la segura:
    encuentra al final una frase que dice qué es y que no forma parte del texto.
 3. **Es estándar sin dependencias.** Bloque HTML tipo 2 de CommonMark + JSON
    Lines + vocabulario de la Web Annotation del W3C. Otro programa puede leerlo
-   sin conocer Visor MD.
+   sin conocer Emdium.
 4. **Imposible de cerrar por accidente.** Dentro del JSON, `<` y `>` se
    escriben siempre como `<` y `>` (JSON válido): ninguna nota o cita
    puede producir `-->` ni `<!--`.
@@ -163,8 +163,8 @@ La mitocondria produce ATP mediante la respiración celular.
 
 La luz se convierte en energía química en el cloroplasto.
 
-<!-- visor-md:anotaciones v1
-Anotaciones personales de estudio hechas con Visor MD (subrayados y marcas de libro). No forman parte del texto del documento; cada línea cita el fragmento al que se refiere.
+<!-- emdium:anotaciones v1
+Anotaciones personales de estudio hechas con Emdium (subrayados y marcas de libro). No forman parte del texto del documento; cada línea cita el fragmento al que se refiere.
 {"id":"a3","tipo":"leyenda","color":"amarillo","nota":"idea clave"}
 {"id":"a1","tipo":"subrayado","color":"amarillo","pos":23,"antes":"# Biología celular\n\nLa ","cita":"mitocondria produce ATP","despues":" mediante la respiraci"}
 {"id":"a2","tipo":"marca","color":"azul","forma":"cinta","pos":81,"antes":"ante la respiración celular.\n\n","cita":"## Fotosíntesis","despues":"\n\nLa luz se convierte","nota":"repasar antes del parcial"}
@@ -176,7 +176,7 @@ Anotaciones personales de estudio hechas con Visor MD (subrayados y marcas de li
 ```
 archivo     = cuerpo separador bloque
 separador   = [EOL] EOL                 ; EOL si el cuerpo no termina en salto, más una línea en blanco
-bloque      = "<!-- visor-md:anotaciones v" versión EOL
+bloque      = "<!-- emdium:anotaciones v" versión EOL
               descripción EOL
               *( registro EOL )
               "-->" [EOL]
@@ -187,7 +187,7 @@ registro    = objeto JSON en una sola línea (RFC 8259), sin espacios fuera de c
 
 Reglas de reconocimiento (todas obligatorias):
 
-1. La línea de apertura es exactamente `<!-- visor-md:anotaciones v<N>` en la
+1. La línea de apertura es exactamente `<!-- emdium:anotaciones v<N>` en la
    columna 0, precedida por línea en blanco o inicio de archivo.
 2. Después de la línea `-->` solo puede haber espacios y saltos de línea hasta
    el fin del archivo. Si hay texto después, **no** es un bloque de anotaciones

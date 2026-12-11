@@ -1,14 +1,14 @@
 # Propuestas visuales de septiembre de 2026
 
-Estas imágenes exploran dos lecturas del sistema visual de Visor MD. Son
+Estas imágenes exploran dos lecturas del sistema visual de Emdium. Son
 referencias para decidir jerarquía y composición; no describen funciones ya
 implementadas ni autorizan copiar capacidades ajenas al producto.
 
 ## A. Estudio editorial claro
 
-![Estudio editorial claro](visor-md-concept-a-editorial-light.png)
+![Estudio editorial claro](emdium-concept-a-editorial-light.png)
 
-La [variante con fondo transparente](visor-md-concept-a-editorial-light-transparent.png)
+La [variante con fondo transparente](emdium-concept-a-editorial-light-transparent.png)
 permite reutilizar la ventana aislada en comparaciones y presentaciones sin
 alterar la propuesta original.
 
@@ -19,7 +19,7 @@ panel activo.
 
 ## B. Workspace bosque
 
-![Workspace bosque](visor-md-concept-b-forest-workspace.png)
+![Workspace bosque](emdium-concept-b-forest-workspace.png)
 
 Explora el modo oscuro de bosque profundo y dos archivos distintos acoplados en
 una misma ventana. Cada hoja conserva su propio modo. El menú de destino hace
@@ -27,7 +27,7 @@ explícitas cuatro opciones: pestaña, derecha, abajo u otra ventana.
 
 ## C. Workspace refinado, día y noche
 
-![Workspace refinado en modo día y noche](visor-md-concept-c-workspace-day-night.png)
+![Workspace refinado en modo día y noche](emdium-concept-c-workspace-day-night.png)
 
 Es la evolución más conservadora del workspace bosque. Mantiene la columna
 completa, las dos hojas y el menú de destino, pero elimina controles globales
@@ -42,7 +42,7 @@ hoja, sin el matiz azulado del primer mockup. El contrato de ejecución vive en
 
 ## D. Canvas editorial, día y noche
 
-![Canvas editorial en modo día y noche](visor-md-concept-d-editorial-day-night.png)
+![Canvas editorial en modo día y noche](emdium-concept-d-editorial-day-night.png)
 
 Reduce el protagonismo del chrome y hace más visible el kit Markdown del editor.
 La lectura ocupa más espacio que la fuente y los destinos de la columna izquierda
@@ -67,5 +67,5 @@ paralelo. Ninguna propuesta añade funciones al roadmap por sí misma.
   funciones decorativas presentes en las referencias de Stitch.
 
 Los originales de Stitch se usaron como referencias de estilo y estructura.
-Las capturas de esta carpeta fueron generadas específicamente para Visor MD con
+Las capturas de esta carpeta fueron generadas específicamente para Emdium con
 los requisitos anteriores.

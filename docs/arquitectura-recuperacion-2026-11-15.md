@@ -12,7 +12,7 @@ fase 13 de [`plan-ejecucion-2026-11-14.md`](plan-ejecucion-2026-11-14.md).
 ## 1. Qué hay hoy y dónde falla
 
 Hoy cada pestaña tiene un `RecoverySession` con su propio archivo
-`session-<pid>-<nanos>.md` en `%LOCALAPPDATA%\VisorMD\recovery`. La escritura es
+`session-<pid>-<nanos>.md` en `%LOCALAPPDATA%\Emdium\recovery`. La escritura es
 atómica (`atomicwrites`, con `sync_all`), versionada (una escritura vieja no
 reemplaza a una nueva) y se dispara 3 s después del último cambio. Se borra al
 guardar. Es una base sólida; los huecos son estos:
@@ -81,7 +81,7 @@ ganchos de cierre son un refuerzo, no el mecanismo.
           │                                          └─────────────┬─────────────┘
           │                                                        ▼
    ┌──────┴───────────┐        ┌────────────────────────────────────────────────┐
-   │ gancho de pánico │──────► │ %LOCALAPPDATA%\VisorMD\recovery\               │
+   │ gancho de pánico │──────► │ %LOCALAPPDATA%\Emdium\recovery\               │
    │ (vuelca el       │        │   s-<sesión>.lock        ← cerrojo del proceso │
    │  registro)       │        │   s-<sesión>\<doc_key>.vmdr   ← una por doc    │
    └──────────────────┘        └────────────────────────────────────────────────┘
@@ -115,7 +115,7 @@ Texto con cabecera acotada y cuerpo con longitud; se lee de a trozos y nunca se
 interpreta como código.
 
 ```text
-VISORMD-RECOVERY 1\n
+EMDIUM-RECOVERY 1\n
 doc_key: <32 hex>\n
 session: <32 hex>\n
 origin_path: <ruta o vacío, solo informativa>\n
@@ -142,7 +142,7 @@ body_crc32: <hex>\n
 ### 4.4 Disposición en disco y cerrojo de sesión
 
 ```text
-%LOCALAPPDATA%\VisorMD\recovery\
+%LOCALAPPDATA%\Emdium\recovery\
   s-<sesión A>.lock          ← abierto sin compartir por el proceso A mientras vive
   s-<sesión A>\<doc>.vmdr
   s-<sesión B>.lock          ← de un proceso que murió: se puede abrir

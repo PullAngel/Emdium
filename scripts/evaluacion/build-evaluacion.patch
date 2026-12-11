@@ -9,7 +9,7 @@ index 7a6b87f..8a9dbab 100644
 -                self.pointer = None;
 +                // Build de evaluación: el puntero simulado persiste aunque el
 +                // cursor real esté fuera de la ventana.
-+                if std::env::var_os("VISOR_EVAL").is_none() {
++                if std::env::var_os("EMDIUM_EVAL").is_none() {
 +                    self.pointer = None;
 +                } else {
 +                    return;

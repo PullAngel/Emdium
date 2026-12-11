@@ -7,7 +7,7 @@ pero no siempre agradable de leer. Renderizado es cómodo, pero muchas
 herramientas vuelven difícil corregirlo, pesan demasiado o introducen un motor
 web con una superficie de ataque innecesaria.
 
-Visor MD apuesta por una tercera experiencia: la inmediatez de abrir texto, la
+Emdium apuesta por una tercera experiencia: la inmediatez de abrir texto, la
 calidad de leer un documento terminado y la confianza de editar sin perder
 compatibilidad.
 
@@ -25,7 +25,7 @@ Ese recorrido es más importante que una lista extensa de funciones.
 
 ## Personalidad
 
-Visor MD debe sentirse:
+Emdium debe sentirse:
 
 - elegante;
 - técnico;
@@ -58,7 +58,7 @@ y su valor justifica el coste.
 
 ### Profundo sin sobrecarga
 
-Visor MD puede ser poderoso sin mostrar todo al mismo tiempo. Menú contextual,
+Emdium puede ser poderoso sin mostrar todo al mismo tiempo. Menú contextual,
 paleta de comandos y paneles progresivos permiten mantener el documento como
 protagonista.
 

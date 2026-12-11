@@ -153,7 +153,7 @@ memoria (D-46) también baja el costo por tecla.
   - Guardar la última posición del puntero aunque esté fuera de la ventana.
   - `tear_out_if_dropped_outside`.
   - Una pestaña fantasma que sigue al cursor mientras está fuera de la tira.
-  - Sobre la tira de otra ventana de Visor MD, se resalta el lugar donde
+  - Sobre la tira de otra ventana de Emdium, se resalta el lugar donde
     entraría. Se usa el registro de ventanas que ya existe.
   - Soltar la única pestaña de una ventana sobre otra ventana la integra y
     cierra la ventana vacía.
@@ -168,7 +168,7 @@ memoria (D-46) también baja el costo por tecla.
   Dónde: el arranque, donde hoy se llama `recovery::orphans()`. Se usa
   `dialog.rs`.
   Qué:
-  - Diálogo «Visor MD no se cerró bien. ¿Restaurar los documentos sin
+  - Diálogo «Emdium no se cerró bien. ¿Restaurar los documentos sin
     guardar?» con la lista de copias (nombre y antigüedad).
   - Botones: «Restaurar todo», «Elegir…» (abre el panel actual de
     Ctrl+Shift+R), «Ahora no» y «Descartar».

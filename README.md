@@ -1,35 +1,72 @@
-# Visor MD v2
+# Emdium
 
-Lector y editor nativo de Markdown para estudiar, trabajar con documentos
-producidos por IA y recorrer notas de Obsidian. Offline, con edición fiel de la
-fuente y controles explícitos sobre archivos y recursos externos.
+**Secure Markdown Study Vault · Bóveda Markdown segura para estudiar**
 
-[![Validación Windows y Linux](https://github.com/PullAngel/visor-md-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/PullAngel/visor-md-v2/actions/workflows/ci.yml)
+*Open any note. Run nothing.*
+
+Emdium es una aplicación nativa para leer, editar y estudiar Markdown: apuntes,
+bóvedas de Obsidian y documentos producidos por IA. Trata cada `.md` como lo que
+es, contenido que no controlas. El nombre viene de Markdown como *medium*: un
+medio para leer, escribir y pensar.
+
+[![Validación Windows y Linux](https://github.com/PullAngel/Emdium/actions/workflows/ci.yml/badge.svg)](https://github.com/PullAngel/Emdium/actions/workflows/ci.yml)
 [![Licencia PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
 [Estado](docs/project-dashboard.md) · [Arquitectura](docs/architecture.md) ·
 [Modelo de amenazas](docs/threat-model.md) · [Pruebas](docs/testing.md) ·
 [Roadmap](docs/roadmap.md)
 
+## Cinco pilares
+
+### 1. Fidelidad al documento original
+
+No es un editor que abre un `.md`, lo transforma y lo vuelve a escribir a su
+manera. Trabaja sobre la fuente y conserva Unicode, BOM, saltos de línea y la
+sintaxis que no conoce. Importa para quien mantiene documentación, repositorios
+y notas.
+
+### 2. Obsidian sin depender de Obsidian
+
+Abre bóvedas existentes como carpetas locales y entiende wikilinks, aliases,
+backlinks y callouts. Sin API, cuenta, plugin ni migración, y sin escribir en
+`.obsidian`. Quedan límites de compatibilidad en desarrollo.
+
+### 3. Seguridad por diseño
+
+Rust, sin WebView, DOM ni JavaScript para mostrar documentos. El HTML
+desconocido queda inerte, los recursos remotos no se cargan solos y los enlaces
+locales pasan por una política de acceso delimitada. Los límites conocidos están
+[más abajo](#seguridad-con-evidencia).
+
+### 4. Lectura y estudio, no solo edición
+
+Anotaciones, subrayados, marcas de libro con tipo, preguntas plegables, estados
+de aprendizaje y plantillas Markdown para estudiar. Parte de estas herramientas
+ya funciona y otras todavía necesitan QA o desarrollo.
+
+### 5. Una aplicación deliberadamente ligera
+
+Nativa, offline, sin telemetría ni servicios de IA incorporados, con una
+interfaz de papel y tinta en modo día y noche.
+
 ## Qué puedes hacer hoy
 
 - Leer Markdown con encabezados, listas, tareas, tablas, citas, código y formato
   inline; alternar entre lectura, fuente editable y comparación fuente/vista.
-- Escribir con ayudas de formato reversibles y menús de bloques, encabezados
-  H1–H6, listas, enlaces, tablas y estudio.
-- Mantener varias pestañas y dividir una ventana entre hasta cuatro documentos
-  distintos, con historial y estado de guardado por documento.
-- Guardar conservando UTF-8, BOM y saltos de línea; detectar conflictos externos
-  y recuperar ediciones locales tras un cierre inesperado.
-- Buscar y navegar una carpeta autorizada: árbol de notas, índice, wikilinks,
-  backlinks y callouts, sin escribir en `.obsidian`.
-- Preparar preguntas, resúmenes, conceptos y fragmentos mediante Markdown
-  portable. Estas ayudas funcionan localmente; la aplicación no incorpora IA.
+- Escribir con ayudas de formato reversibles y menús de bloques, encabezados,
+  listas, enlaces y tablas.
+- Mantener varias pestañas, dividir la ventana entre documentos y mover pestañas
+  entre ventanas.
+- Guardar con detección de conflictos externos y recuperar ediciones locales
+  tras un cierre inesperado.
+- Navegar una carpeta autorizada: árbol de notas, índice, búsqueda y backlinks.
+- Subrayar y dejar marcas de estudio que viajan dentro del propio `.md`, y
+  exportar a PDF.
 
 **Estado: en desarrollo, sin release estable.** La base es funcional, pero sigue
 pendiente el QA manual sistemático, la accesibilidad completa y la validación
-de plataformas. Ventanas independientes, comparación entre versiones,
-exportación PDF/DOCX y paquetes de distribución todavía están pendientes.
+de plataformas. La comparación entre versiones,
+exportación DOCX y paquetes de distribución todavía están pendientes.
 El [catálogo de funciones](docs/features.md) distingue lo implementado, lo
 parcial y lo planificado.
 
@@ -53,16 +90,21 @@ recuperación guarda copias temporales **sin cifrar** en el perfil local y puede
 desactivarse. Consulta [seguridad](docs/security.md) y [riesgos y deuda](docs/project-dashboard.md)
 para evaluar los límites actuales. Los reportes sensibles siguen [SECURITY.md](SECURITY.md).
 
+## Antes se llamaba Visor MD
+
+Las anotaciones, los ajustes y las copias de recuperación creados con el nombre
+anterior se siguen leyendo.
+
 ## Probar desde el código
 
 En Windows se necesita Rust estable con toolchain MSVC y las herramientas de
 compilación de Visual C++. Desde PowerShell:
 
 ```powershell
-git clone https://github.com/PullAngel/visor-md-v2.git
-cd visor-md-v2
+git clone https://github.com/PullAngel/Emdium.git
+cd Emdium
 cargo build --locked --release
-& .\target\release\visor-md.exe .\tests\fixtures\sprint1-visual.md
+& .\target\release\emdium.exe .\tests\fixtures\sprint1-visual.md
 ```
 
 En Linux, los paquetes nativos de compilación y los comandos validados están en
@@ -74,18 +116,17 @@ requiere QA de plataforma.
 usa copias de tus documentos y el [checklist de QA](docs/manual-qa-v2.md).
 
 La compilación release optimiza tamaño con LTO y puede tardar: no representa el
-tiempo de apertura del ejecutable ya compilado. El build Windows del checkpoint
-`90ca7e3`, compilado el 14 de octubre de 2026, mide **3,41 MiB**; el objetivo
+tiempo de apertura del ejecutable ya compilado. El build Windows compilado el 10 de diciembre de 2026 mide **3,81 MiB**; el objetivo
 deseado es menos de 8 MB. La medición, hash y límites de comparación están en
 [presupuesto](docs/budget.md).
 
 ## Cómo se verifica
 
-La última suite registrada para `90ca7e3` contiene **248 pruebas** y Clippy
-estricto en verde. Incluye regresiones de Unicode/CRLF, undo/redo, conflictos de
+La suite local del 10 de diciembre de 2026 pasa **591 pruebas** (2 omitidas) y
+Clippy estricto. Incluye regresiones de Unicode/CRLF, undo/redo, conflictos de
 archivos, resultados asíncronos antiguos, rutas hostiles y límites de recursos.
 El estado actual de los jobs de Windows y Linux se consulta en
-[Actions](https://github.com/PullAngel/visor-md-v2/actions/workflows/ci.yml).
+[Actions](https://github.com/PullAngel/Emdium/actions/workflows/ci.yml).
 
 Para reproducir el gate local de Windows:
 

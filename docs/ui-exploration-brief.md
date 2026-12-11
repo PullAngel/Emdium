@@ -6,7 +6,7 @@ seguridad, accesibilidad, persistencia o arquitectura.
 
 ## Uso
 
-1. Adjuntar una captura reciente de Visor MD junto con el prompt.
+1. Adjuntar una captura reciente de Emdium junto con el prompt.
 2. Pedir tres variantes que cambien jerarquía y distribución, no solo colores.
 3. Elegir primero estructura y densidad; iconos y detalles vienen después.
 4. Traer la propuesta elegida. Se compara contra `design.md` y los flujos reales
@@ -15,7 +15,7 @@ seguridad, accesibilidad, persistencia o arquitectura.
 ## Prompt base para Google Stitch
 
 ```text
-Design a high-fidelity 1440×900 native desktop UI for “Visor MD v2”: a fast,
+Design a high-fidelity 1440×900 native desktop UI for “Emdium”: a fast,
 offline, security-first Markdown reader and editor for students, people working
 with AI-generated documents, and Obsidian vault users. It is not a browser,
 IDE, dashboard, chat app, or clone of Obsidian.

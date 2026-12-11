@@ -1,4 +1,4 @@
-# QA manual integral de Visor MD v2
+# QA manual integral de Emdium
 
 Esta lista reúne el QA humano, end to end y adversarial que no puede quedar
 demostrado solamente por las pruebas automáticas. Úsala sobre un build release
@@ -34,7 +34,7 @@ no está implementado sigue en [`features.md`](features.md) y
 - [ ] La carpeta temporal contiene al menos: un `.md` normal, un `.txt`, un
   Markdown con Unicode/emoji, un archivo con CRLF y BOM UTF-8, un Markdown con
   tablas y tareas, y una copia destinada a probar conflictos externos.
-- [ ] Se comprobó que no hay instancias anteriores de Visor MD abiertas antes
+- [ ] Se comprobó que no hay instancias anteriores de Emdium abiertas antes
   de evaluar el arranque.
 - [ ] Se ejecutó el gate técnico reciente o se registró por qué no corresponde:
   `scripts/check.ps1`.
@@ -49,7 +49,7 @@ cargo run --release -- .\tests\fixtures\sprint1-visual.md
 Tras compilar una vez, para no medir la compilación como si fuera arranque:
 
 ```powershell
-& .\target\release\visor-md.exe .\tests\fixtures\sprint1-visual.md
+& .\target\release\emdium.exe .\tests\fixtures\sprint1-visual.md
 ```
 
 ## Arranque, ventana y estado vacío
@@ -185,7 +185,7 @@ Usar `tests/fixtures/sprint1-visual.md` y luego un Markdown propio no sensible.
 ## Archivos, guardado y recuperación
 
 - [ ] Crear documento, escribir, guardar, cerrar y reabrir preserva exactamente
-  la fuente Markdown incluida sintaxis que Visor MD no renderiza.
+  la fuente Markdown incluida sintaxis que Emdium no renderiza.
 - [ ] Guardar como crea el destino elegido y no reemplaza otro archivo sin una
   acción explícita.
 - [ ] Un archivo UTF-8 con BOM se reabre con el BOM conservado pero sin mostrarlo
@@ -196,7 +196,7 @@ Usar `tests/fixtures/sprint1-visual.md` y luego un Markdown propio no sensible.
   otra no mezcla estados ni historial.
 - [ ] Cerrar una pestaña modificada muestra una decisión clara; cancelar deja
   todo intacto, guardar persiste y descartar solo afecta esa pestaña.
-- [ ] Modificar el archivo temporal desde otro editor mientras Visor MD tiene
+- [ ] Modificar el archivo temporal desde otro editor mientras Emdium tiene
   cambios abiertos provoca conflicto: no sobrescribe; recargar, guardar copia y
   cancelar preservan la edición local hasta elegir una acción.
 - [ ] Simular un fallo de destino no destruye el archivo original ni oculta el
@@ -351,20 +351,20 @@ cerrar la prueba sin intentar explotar el fallo.
 ## Recuperación y ventanas (manual, noviembre de 2026)
 
 1. **Matar el proceso.** Escribir en un documento nuevo y en uno guardado sin
-   guardar los cambios; terminar `visor-md.exe` desde el Administrador de tareas;
+   guardar los cambios; terminar `emdium.exe` desde el Administrador de tareas;
    abrir de nuevo: aparece el aviso de documentos sin guardar y Ctrl+Shift+R
    lista las copias; Enter restaura (ligada al original si no cambió).
 2. **Reiniciar Windows.** Con cambios sin guardar, `shutdown /r /t 0`; al volver,
    la lista muestra lo escrito hasta unos segundos antes (no hay captura del
    cierre de sesión en la versión 1).
-3. **Dos ventanas.** Abrir un `.md` desde el Explorador con Visor MD abierto: se
+3. **Dos ventanas.** Abrir un `.md` desde el Explorador con Emdium abierto: se
    abre en la ventana existente. Archivo > Pestaña > «Mover pestaña a una ventana
    nueva» con una pestaña guardada y con otra con cambios sin guardar: la
    ventana nueva la recibe y la de origen la cierra.
 4. **Arrastrar.** Arrastrar una pestaña fuera de la ventana: con otra ventana de
-   Visor MD debajo, va a esa; en el vacío abre una ventana nueva.
-5. **Asociación.** Archivo > Sistema > «Abrir archivos con Visor MD…» > Registrar:
-   Visor MD aparece en «Abrir con» y se abre Configuración; elegirlo como
+   Emdium debajo, va a esa; en el vacío abre una ventana nueva.
+5. **Asociación.** Archivo > Sistema > «Abrir archivos con Emdium…» > Registrar:
+   Emdium aparece en «Abrir con» y se abre Configuración; elegirlo como
    predeterminado. «Quitar» lo retira.
 
 ## Anotaciones de estudio (manual, noviembre de 2026)

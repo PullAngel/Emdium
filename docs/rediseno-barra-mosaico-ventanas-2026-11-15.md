@@ -20,7 +20,7 @@ indica qué mirada la motivó.
 | 4 | Las pestañas se repiten arriba y abajo al dividir | D-31 |
 | 5 | «Más acciones» tiene 69 opciones en un solo botón | D-29, fase 10 |
 | 6 | Poner todas las opciones de todos los menús en una tabla y replantear | Inventario de este documento |
-| 7 | Poder elegir Visor MD como programa para `.md`, `.txt` y otros | D-34, 12.5 |
+| 7 | Poder elegir Emdium como programa para `.md`, `.txt` y otros | D-34, 12.5 |
 | 8 | Una frase quedó cortada («al momento de pasar el cursor por encima») | Supuesto: ver D-35 |
 
 ## 1. Hallazgos
@@ -68,7 +68,7 @@ del panel.
 
 No existe. `docs/roadmap.md` la deja para el instalador. Claude, y cualquier
 programa que use «Abrir con», solo ofrece los programas registrados en
-Windows: hasta que Visor MD escriba su registro, no aparece. Sí existe lo
+Windows: hasta que Emdium escriba su registro, no aparece. Sí existe lo
 necesario del otro lado: `main` abre la primera ruta de la línea de comandos.
 
 ## 2. Inventario de menús
@@ -148,7 +148,7 @@ menús mismos. Desaparecen como filas de la paleta.
 
 **Nuevas** (no existen hoy): Deshacer y Rehacer (Editar), Copiar y Pegar
 (Editar; tarea 3.13), Mover a ventana nueva y Mover a otra ventana (Vista),
-Hacer de Visor MD el programa para `.md` y `.txt` (Archivo).
+Hacer de Emdium el programa para `.md` y `.txt` (Archivo).
 
 ### 2.2 Menús de grupo de la barra de edición
 
@@ -242,7 +242,7 @@ enum MenuEntry {
 ### 3.4 Contenido de cada menú
 
 **Archivo**: Nuevo documento · Abrir documento · Abrir carpeta de apuntes ·
-Guardar · Guardar como · Exportar a PDF · Cerrar pestaña · Hacer de Visor MD el
+Guardar · Guardar como · Exportar a PDF · Cerrar pestaña · Hacer de Emdium el
 programa para .md y .txt…
 
 **Editar** (en la fila 1, entre Archivo y Vista, porque Deshacer, Copiar y
@@ -340,10 +340,10 @@ líneas, un solo `softbuffer::Surface`) y deja a todas las ventanas caer
 juntas si una falla. El proceso por ventana ya aísla fallos, usa lo que hay y
 resuelve también la apertura desde el Explorador.
 
-- **Registro**: `%LOCALAPPDATA%\VisorMD\ventanas\<pid>.json` con `pid`, título,
+- **Registro**: `%LOCALAPPDATA%\Emdium\ventanas\<pid>.json` con `pid`, título,
   rectángulo de pantalla y hora de latido (se actualiza cada 2 s). Un archivo
   con latido de más de 6 s se ignora y se borra.
-- **Buzón**: `%LOCALAPPDATA%\VisorMD\buzon\<pid>\<n>.json`. Un mensaje es
+- **Buzón**: `%LOCALAPPDATA%\Emdium\buzon\<pid>\<n>.json`. Un mensaje es
   `{ "abrir": ["ruta", …], "recuperacion": "ruta" }`. La ventana destino lo lee
   al recibir el foco o con un temporizador de 500 ms (sin hilo por mensaje) y lo
   borra al procesarlo.
@@ -360,7 +360,7 @@ resuelve también la apertura desde el Explorador.
 | Gesto | Resultado |
 | --- | --- |
 | Arrastrar una pestaña (tira o cabecera de panel) y soltarla fuera de la ventana | Abre una ventana nueva en el punto de soltado con ese archivo y lo quita de la actual |
-| Soltarla sobre la tira o un panel de **otra** ventana de Visor MD | Se une a esa ventana; con la tira, como pestaña; con un panel, reemplaza o divide según la zona |
+| Soltarla sobre la tira o un panel de **otra** ventana de Emdium | Se une a esa ventana; con la tira, como pestaña; con un panel, reemplaza o divide según la zona |
 | Vista ▸ Mover a ventana nueva | Igual que arrastrar fuera, sin mouse |
 | Vista ▸ Mover a otra ventana ▸ (lista de ventanas por título) | Envía la pestaña a esa ventana |
 | Doble clic en una cabecera de panel | Convierte ese panel en ventana |
@@ -385,20 +385,20 @@ primera).
 ### 7.1 Por qué hoy aparece otro programa
 
 La lista «Abrir con» de Windows se arma con los programas **registrados** para
-cada extensión. Visor MD nunca se registró, así que no figura. Windows 10 y 11
+cada extensión. Emdium nunca se registró, así que no figura. Windows 10 y 11
 tampoco dejan que un programa se declare predeterminado por su cuenta: puede
 registrarse y **pedir** que la persona lo elija.
 
-### 7.2 Qué hace Visor MD
+### 7.2 Qué hace Emdium
 
-Menú Archivo ▸ «Hacer de Visor MD el programa para .md y .txt…» abre un
+Menú Archivo ▸ «Hacer de Emdium el programa para .md y .txt…» abre un
 diálogo:
 
 ```text
-Abrir con Visor MD
+Abrir con Emdium
   [x] Markdown (.md, .markdown, .mdown, .mkdn)
   [x] Texto (.txt)
-  [ ] Otros que Visor MD sabe abrir (.json, .yaml, .yml, .toml, .csv)
+  [ ] Otros que Emdium sabe abrir (.json, .yaml, .yml, .toml, .csv)
 
   Abrir archivos externos:  (•) en la ventana abierta   ( ) en una ventana nueva
 
@@ -408,21 +408,21 @@ Abrir con Visor MD
 «Registrar y elegir en Windows» escribe, **sin permisos de administrador**
 (solo `HKEY_CURRENT_USER`), y luego abre la pantalla de aplicaciones
 predeterminadas de Windows con `ms-settings:defaultapps`. El diálogo explica en
-una línea qué falta: «Windows te pide confirmar la elección: buscá Visor MD».
+una línea qué falta: «Windows te pide confirmar la elección: buscá Emdium».
 
 Claves (todas bajo `HKCU\Software`):
 
 | Clave | Valor |
 | --- | --- |
-| `Classes\VisorMD.Documento` | `(Predeterminado)` = «Documento de Visor MD» |
-| `Classes\VisorMD.Documento\DefaultIcon` | `"<exe>",0` |
-| `Classes\VisorMD.Documento\shell\open\command` | `"<exe>" "%1"` |
-| `Classes\<.ext>\OpenWithProgids` | valor `VisorMD.Documento` (vacío) |
-| `Classes\Applications\visor-md.exe\shell\open\command` | `"<exe>" "%1"` |
-| `Classes\Applications\visor-md.exe\SupportedTypes\<.ext>` | vacío |
-| `VisorMD\Capabilities` | `ApplicationName`, `ApplicationDescription` |
-| `VisorMD\Capabilities\FileAssociations\<.ext>` | `VisorMD.Documento` |
-| `RegisteredApplications` | `VisorMD` = `Software\VisorMD\Capabilities` |
+| `Classes\Emdium.Documento` | `(Predeterminado)` = «Documento de Emdium» |
+| `Classes\Emdium.Documento\DefaultIcon` | `"<exe>",0` |
+| `Classes\Emdium.Documento\shell\open\command` | `"<exe>" "%1"` |
+| `Classes\<.ext>\OpenWithProgids` | valor `Emdium.Documento` (vacío) |
+| `Classes\Applications\emdium.exe\shell\open\command` | `"<exe>" "%1"` |
+| `Classes\Applications\emdium.exe\SupportedTypes\<.ext>` | vacío |
+| `Emdium\Capabilities` | `ApplicationName`, `ApplicationDescription` |
+| `Emdium\Capabilities\FileAssociations\<.ext>` | `Emdium.Documento` |
+| `RegisteredApplications` | `Emdium` = `Software\Emdium\Capabilities` |
 
 Después se llama a `SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, …)` para
 que el Explorador lo note. «Quitar el registro» borra esas claves y nada más.
@@ -436,7 +436,7 @@ mismo vale para el instalador de Windows, que reutiliza este registro.
 ### 7.3 Primer arranque
 
 La pantalla de bienvenida (D-27) agrega una línea con un enlace: «¿Querés
-abrir tus .md con Visor MD? Configurarlo». Una sola vez; se recuerda con
+abrir tus .md con Emdium? Configurarlo». Una sola vez; se recuerda con
 `Settings`.
 
 ## 8. Decisiones nuevas
@@ -449,7 +449,7 @@ Se copian al plan como D-29 a D-37.
 | D-30 | Botón día/noche como primer control de ventana; atajo Ctrl+Shift+D; la tecla T sola deja de cambiar el tema |
 | D-31 | Cada archivo aparece una sola vez: con mosaico, la tira solo lista lo que no está en un panel y la cabecera de panel es la pestaña del archivo |
 | D-32 | Mosaico: divisor arrastrable (15–85 %, doble clic 50 %), intercambio por arrastre, zonas de soltado, teclado Alt+Shift+flechas |
-| D-33 | Ventanas: un proceso por ventana, registro y buzón en `%LOCALAPPDATA%\VisorMD`, transferencia de lo sin guardar por copia de recuperación |
+| D-33 | Ventanas: un proceso por ventana, registro y buzón en `%LOCALAPPDATA%\Emdium`, transferencia de lo sin guardar por copia de recuperación |
 | D-34 | Asociación: registro por usuario con `reg.exe` más `ms-settings:defaultapps`, diálogo propio, ajuste «Abrir archivos externos», varias rutas por línea de comandos |
 | D-35 | Texto recortado por ancho medido; toda fila recortada muestra el texto completo en un tooltip (usa D-15) al pasar el puntero. Supuesto sobre la frase cortada del propietario; confirmar |
 | D-36 | Componente de menú con encabezados, separadores y marca ✓ (`MenuEntry`) |
@@ -462,6 +462,6 @@ Se copian al plan como D-29 a D-37.
 | La barra nueva rompe pruebas de geometría y referencias | Se hace en una fase propia con una prueba de solapes de 640 a 2000 px y referencias regeneradas a propósito |
 | Arrastrar fuera de la ventana depende de la captura del puntero | winit sigue entregando `CursorMoved` mientras el botón esté pulsado; si el sistema corta, se usa `GetCursorPos` en el soltado |
 | Perder un documento sin guardar al moverlo | El origen cierra la pestaña solo tras la confirmación del destino; la copia de recuperación queda hasta entonces |
-| Registro de Windows mal escrito | Se escribe y se **lee de vuelta** para verificar; «Quitar» es simétrico; la prueba usa una raíz de prueba (`HKCU\Software\VisorMDPrueba`) y no el registro real |
+| Registro de Windows mal escrito | Se escribe y se **lee de vuelta** para verificar; «Quitar» es simétrico; la prueba usa una raíz de prueba (`HKCU\Software\EmdiumPrueba`) y no el registro real |
 | Latidos de ventanas muertas | Se ignoran tras 6 s y se borran al arrancar |
 | El mosaico oculta pestañas y confunde | La tira muestra el texto «n abiertas en el mosaico» como indicación; las cabeceras llevan el verde de pestaña |

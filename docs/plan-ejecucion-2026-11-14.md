@@ -128,7 +128,7 @@ modo quedaría a criterio del ejecutor.
     píxeles distintos en magenta.
   - Tolerancia: diferencia de canal ≤ 2, y como máximo el 0,1 % de los píxeles
     puede superarla.
-  - `VISOR_BLESS=1 cargo test visual` reescribe las referencias.
+  - `EMDIUM_BLESS=1 cargo test visual` reescribe las referencias.
   - Escenas: unas 18, en noche y día y a 640×480 y 1100×720; hasta 72 imágenes.
     Se empieza con 9 escenas en la tarea 2.4 y crecen con cada fase.
   - Si la CI de Linux da diferencias por rasterizado, se marca
@@ -331,9 +331,9 @@ Diseño completo, inventario de las 69 acciones y riesgos en
   - `normalized_pane_fraction` pasa a 0,15–0,85; nuevos `swap_panes` y
     `set_fraction_at` en `panes.rs`, con pruebas.
 - **D-33. Ventanas.** Un proceso por ventana.
-  - Registro `%LOCALAPPDATA%\VisorMD\ventanas\<pid>.json` con latido cada 2 s;
+  - Registro `%LOCALAPPDATA%\Emdium\ventanas\<pid>.json` con latido cada 2 s;
     se ignora y borra pasados 6 s.
-  - Buzón `%LOCALAPPDATA%\VisorMD\buzon\<pid>\<n>.json`, leído al recibir el
+  - Buzón `%LOCALAPPDATA%\Emdium\buzon\<pid>\<n>.json`, leído al recibir el
     foco y cada 500 ms.
   - Lo sin guardar viaja como copia de recuperación; el origen cierra la
     pestaña solo tras la confirmación del destino.
@@ -349,7 +349,7 @@ Diseño completo, inventario de las 69 acciones y riesgos en
     una ventana nueva.
   - La línea de comandos acepta varias rutas.
   - Módulo nuevo `src/asociacion.rs`; la prueba usa la raíz
-    `HKCU\Software\VisorMDPrueba`, nunca el registro real.
+    `HKCU\Software\EmdiumPrueba`, nunca el registro real.
 - **D-35. Texto recortado.** Todo texto de lista se recorta por ancho medido
   (`fit_menu_layout`, hecho). Una fila recortada muestra su texto completo en el
   tooltip de D-15. *Supuesto*: la frase del propietario sobre «pasar el cursor
@@ -453,7 +453,7 @@ aparcada (con el motivo).
 - [x] **2.4** D-12 imágenes de referencia. Escenas iniciales: `lectura`,
   `edicion`, `comparar`, `paleta`, `menu-bloques`, `indice`, `dos-pestanas`,
   `dialogo-cierre` y `aviso`.
-  - Hecho: `VISOR_BLESS=1` genera las referencias, `cargo test visual` pasa y
+  - Hecho: `EMDIUM_BLESS=1` genera las referencias, `cargo test visual` pasa y
     la documentación está en [`testing.md`](testing.md).
 - [x] **2.5** D-13 `UiTarget` y `ui_target_at`. Reemplazar el cálculo del cursor
   de mano en `CursorMoved` por `ui_target_at(...).is_some()`.
@@ -836,7 +836,7 @@ probó con un prototipo sobre una guía real de 116 KB (sección 12 del diseño)
 
 **Decisión de almacenamiento (D-45).** El texto del documento no se toca nunca.
 Subrayados, marcas de libro y lo que se agregue después viven en **un único
-comentario HTML al final del `.md`** (`<!-- visor-md:anotaciones v1 … -->`), con
+comentario HTML al final del `.md`** (`<!-- emdium:anotaciones v1 … -->`), con
 una frase fija que avisa que no es parte del texto y una línea JSON por
 anotación, anclada por cita y contexto. Viaja con el archivo, es invisible en
 GitHub, Obsidian y VS Code, y «quitar todas» devuelve el archivo idéntico byte a
@@ -1076,13 +1076,13 @@ Va después de la 8 y antes de la 9.
   guardar viaja como traspaso (13.7). **No verificado en vivo:** el arrastre y el
   doble clic (la herramienta no los reproduce bien; hay prueba unitaria).
 - [x] **12.4** Traer una pestaña a otra ventana: «Mover pestaña a otra ventana»
-  y soltar una pestaña fuera de esta ventana sobre otra de Visor MD (el latido
+  y soltar una pestaña fuera de esta ventana sobre otra de Emdium (el latido
   anota dónde está cada ventana). La ventana que se queda sin pestañas se
   cierra sola.
 - [x] **12.5** D-34 `src/asociacion.rs`: registrar en «Abrir con» (solo `HKCU`,
   con `reg.exe`), leer de vuelta, quitar y abrir `ms-settings:defaultapps`;
-  diálogo «¿Abrir tus archivos con Visor MD?» (Archivo > Sistema). La prueba usa
-  `HKCU\Software\VisorMDPrueba`. **Desviación:** el diálogo registra las tres
+  diálogo «¿Abrir tus archivos con Emdium?» (Archivo > Sistema). La prueba usa
+  `HKCU\Software\EmdiumPrueba`. **Desviación:** el diálogo registra las tres
   familias de extensiones juntas, sin elegirlas una por una.
 - [x] **12.6** Línea de la bienvenida que ofrece la asociación, una sola vez
   (se apaga al contestar el diálogo).

@@ -3,7 +3,7 @@
 //! Las anotaciones viven en un único comentario HTML al final del `.md`:
 //!
 //! ```text
-//! <!-- visor-md:anotaciones v1
+//! <!-- emdium:anotaciones v1
 //! Frase fija que avisa que no es parte del texto.
 //! {"id":"a1","tipo":"subrayado",...}
 //! -->
@@ -19,10 +19,13 @@
 
 /// Frase fija de la segunda línea. Avisa a quien abra el archivo en otro
 /// lector (o a una IA) que el bloque no es parte del texto.
-pub(crate) const DESCRIPCION: &str = "Anotaciones personales de estudio hechas con Visor MD (subrayados y marcas de libro). No forman parte del texto del documento; cada línea cita el fragmento al que se refiere.";
+pub(crate) const DESCRIPCION: &str = "Anotaciones personales de estudio hechas con Emdium (subrayados y marcas de libro). No forman parte del texto del documento; cada línea cita el fragmento al que se refiere.";
 
 pub(crate) const VERSION_ACTUAL: u32 = 1;
-pub(crate) const APERTURA: &str = "<!-- visor-md:anotaciones v";
+pub(crate) const APERTURA: &str = "<!-- emdium:anotaciones v";
+/// Apertura que escribía el programa cuando se llamaba Visor MD. Se sigue
+/// leyendo para no perder las anotaciones ya guardadas en documentos.
+const APERTURA_ANTERIOR: &str = "<!-- visor-md:anotaciones v";
 pub(crate) const CIERRE: &str = "-->";
 
 /// Tamaño máximo del bloque; más grande, queda inerte.
@@ -232,17 +235,22 @@ pub(crate) enum Lectura {
     Entendido(Anotaciones),
 }
 
-/// Lee un bloque que empieza en `<!-- visor-md:anotaciones v` y termina en
+/// Lee un bloque que empieza en `<!-- emdium:anotaciones v` y termina en
 /// `-->` (el tramo exacto; separar el cuerpo es tarea del documento).
 pub(crate) fn leer(bloque: &str) -> Lectura {
     let bloque_recortado = bloque.trim_end_matches(['\n', '\r', ' ', '\t']);
-    if !bloque_recortado.starts_with(APERTURA) {
+    if !bloque_recortado.starts_with(APERTURA) && !bloque_recortado.starts_with(APERTURA_ANTERIOR) {
         return Lectura::NoEsBloque;
     }
     // Las líneas se parten solo por `\n` o `\r\n`: U+2028 y compañía no cuentan.
     let mut lineas = bloque_recortado.split('\n').map(quitar_cr);
     let primera = lineas.next().unwrap_or("");
-    let digitos = &primera[APERTURA.len()..];
+    let Some(digitos) = primera
+        .strip_prefix(APERTURA)
+        .or_else(|| primera.strip_prefix(APERTURA_ANTERIOR))
+    else {
+        return Lectura::NoEsBloque;
+    };
     if digitos.is_empty() || !digitos.bytes().all(|b| b.is_ascii_digit()) {
         return Lectura::NoEsBloque;
     }
@@ -902,10 +910,14 @@ pub(crate) fn separar(texto: String) -> (String, Option<String>) {
 
 /// `(fin del cuerpo, inicio del bloque, fin del bloque)` en bytes.
 fn localizar(texto: &str) -> Option<(usize, usize, usize)> {
-    let inicio = texto
-        .rmatch_indices(APERTURA)
-        .map(|(indice, _)| indice)
-        .find(|&indice| indice == 0 || texto.as_bytes()[indice - 1] == b'\n')?;
+    let ultima_apertura = |apertura: &str| {
+        texto
+            .rmatch_indices(apertura)
+            .map(|(indice, _)| indice)
+            .find(|&indice| indice == 0 || texto.as_bytes()[indice - 1] == b'\n')
+    };
+    // `None` ordena antes que cualquier posición: gana la que esté más abajo.
+    let inicio = ultima_apertura(APERTURA).max(ultima_apertura(APERTURA_ANTERIOR))?;
     let recortado = texto[inicio..].trim_end();
     let bloque_fin = inicio + recortado.len();
     if leer(recortado) == Lectura::NoEsBloque {
@@ -1158,9 +1170,9 @@ mod pruebas {
 
     #[test]
     fn version_mayor_se_conserva_inerte() {
-        let bloque = "<!-- visor-md:anotaciones v2\nlo que sea\n{\"x\":1}\n-->";
+        let bloque = "<!-- emdium:anotaciones v2\nlo que sea\n{\"x\":1}\n-->";
         assert_eq!(leer(bloque), Lectura::Inerte(Inerte::VersionNueva(2)));
-        let enorme = "<!-- visor-md:anotaciones v99999999999\n-->";
+        let enorme = "<!-- emdium:anotaciones v99999999999\n-->";
         assert!(matches!(
             leer(enorme),
             Lectura::Inerte(Inerte::VersionNueva(_))
@@ -1264,14 +1276,11 @@ mod pruebas {
     fn lo_que_no_es_un_bloque_se_rechaza() {
         assert_eq!(leer("texto"), Lectura::NoEsBloque);
         assert_eq!(leer("<!-- otra cosa\n-->"), Lectura::NoEsBloque);
-        assert_eq!(
-            leer("<!-- visor-md:anotaciones v0\n-->"),
-            Lectura::NoEsBloque
-        );
-        assert_eq!(leer("<!-- visor-md:anotaciones v1"), Lectura::NoEsBloque);
+        assert_eq!(leer("<!-- emdium:anotaciones v0\n-->"), Lectura::NoEsBloque);
+        assert_eq!(leer("<!-- emdium:anotaciones v1"), Lectura::NoEsBloque);
         // Un `-->` antes del final cierra el comentario: lo de después es otra cosa.
         assert_eq!(
-            leer("<!-- visor-md:anotaciones v1\n-->\ntexto\n-->"),
+            leer("<!-- emdium:anotaciones v1\n-->\ntexto\n-->"),
             Lectura::NoEsBloque
         );
     }
@@ -1444,7 +1453,7 @@ mod pruebas {
         assert!(matches!(anclar(&tardia, &registro), Ancla::Anclada { .. }));
     }
 
-    const BLOQUE: &str = "<!-- visor-md:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
+    const BLOQUE: &str = "<!-- emdium:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
 
     fn unir(cuerpo: &str, bloque: &str, salto: &str) -> String {
         format!("{cuerpo}{}", sufijo(cuerpo, bloque, salto))
@@ -1524,5 +1533,19 @@ mod pruebas {
         // El bloque unido a un cuerpo así no se vuelve a reconocer.
         let tragado = unir("```\nabierto\n", BLOQUE, "\n");
         assert_eq!(separar(tragado).1, None);
+    }
+
+    #[test]
+    fn un_bloque_escrito_como_visor_md_se_sigue_leyendo() {
+        let viejo = "<!-- visor-md:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
+        let Lectura::Entendido(anotaciones) = leer(viejo) else {
+            panic!("el bloque anterior debe entenderse");
+        };
+        let documento = format!("texto\n\n{viejo}\n");
+        let (cuerpo, bloque) = separar(documento);
+        assert_eq!(cuerpo, "texto\n");
+        assert_eq!(bloque.as_deref(), Some(viejo));
+        let nuevo = escribir(&anotaciones, "\n").expect("hay registros");
+        assert!(nuevo.starts_with(APERTURA));
     }
 }

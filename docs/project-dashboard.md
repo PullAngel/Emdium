@@ -1,4 +1,4 @@
-# Dashboard operativo de Visor MD v2
+# Dashboard operativo de Emdium
 
 Última actualización: 13 de noviembre de 2026. La revisión integral de esa
 fecha está en [`revision-2026-11-13.md`](revision-2026-11-13.md) y fija el

@@ -75,7 +75,7 @@ mantienen intactas y no negociables:
 
 - Colaboración en vivo / compartir por enlace (ThisIs-Developer lo tiene;
   rompe la propiedad 1 de la lista de seguridad si no es estrictamente
-  opt-in y aislado, y no es el problema que Visor MD existe para resolver).
+  opt-in y aislado, y no es el problema que Emdium existe para resolver).
 - Un sistema de plugins de terceros instalables en tiempo de ejecución —
   eso multiplica la superficie de confianza exactamente en el punto que la
   v2 quiere angostar. La extensibilidad interna (formalizar el patrón de

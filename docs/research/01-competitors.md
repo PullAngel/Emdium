@@ -1,6 +1,6 @@
 # Investigación: qué hace cada proyecto y qué lección deja
 
-Diez proyectos revisados. No todos compiten con Visor MD — algunos son
+Diez proyectos revisados. No todos compiten con Emdium — algunos son
 librerías para que un desarrollador las incruste en su propia app, uno es un
 plugin de IDE, y uno ni siquiera es un visor de Markdown. Igual, a todos se
 les sacó una lección concreta, incluidos los que en la comparación anterior
@@ -15,7 +15,7 @@ basado en navegador puede igualar: **binario de 1,9 MB, arranque bajo
 
 **La lección que importa más**: no tener un motor de JavaScript no es una
 mitigación de seguridad, es la ausencia estructural de la superficie de
-ataque entera. Visor MD sanitiza HTML activo; Tinta, si no interpreta HTML
+ataque entera. Emdium sanitiza HTML activo; Tinta, si no interpreta HTML
 en absoluto, no tiene nada que sanitizar porque no hay nada que ejecutar.
 Es una categoría de defensa distinta, y potencialmente superior, con un
 costo real: pierde `<details>`, `<kbd>`, alertas con estilo propio, y
@@ -24,7 +24,7 @@ cualquier cosa que dependa de HTML embebido con intención.
 **Lo que no se sabe y hay que probar, no asumir**: la documentación de Tinta
 no dice nada sobre política de red para imágenes remotas ni sobre cómo
 trata un `<script>` embebido si de hecho lo encuentra. No hay wiki, no hay
-declaración de modelo de amenaza. Antes de asumir que Visor MD le gana en
+declaración de modelo de amenaza. Antes de asumir que Emdium le gana en
 seguridad, habría que instalar el portable y tirarle el corpus de
 `tests/security/` de la v1, no dar nada por sentado.
 
@@ -42,7 +42,7 @@ vía Three.js, exportación a PDF/PNG/HTML, y hasta compartir en vivo.
 
 **La lección de producto**: lo que separa "abre un archivo" de "herramienta
 de trabajo diario" no es el renderizador, es el **workspace persistente**:
-carpetas, recientes, favoritos, que sobreviven entre sesiones. Visor MD v1
+carpetas, recientes, favoritos, que sobreviven entre sesiones. Emdium v1
 tiene pestañas, pero se resetean cada arranque — no hay noción de proyecto
 ni de carpeta de trabajo.
 
@@ -50,11 +50,11 @@ ni de carpeta de trabajo.
 declara el principio "on-device editing" — todo lo normal se queda en el
 dispositivo, y **"cualquier función que mande contenido afuera está
 disparada por el usuario y está documentada"**. Es literalmente el mismo
-principio que ya rige las imágenes remotas en Visor MD, aplicado por
+principio que ya rige las imágenes remotas en Emdium, aplicado por
 alguien más a un problema más amplio. La aplicación concreta: sus motores
 de diagramas remotos (PlantUML, D2, Graphviz vía servicios externos) violan
 ese principio para esos casos puntuales, y lo avisan. Eso es exactamente lo
-que Visor MD debería evitar si algún día suma más motores de diagramas que
+que Emdium debería evitar si algún día suma más motores de diagramas que
 Mermaid: **solo sumar los que corran 100% local (WASM o binario propio
 auditado), nunca uno que mande la fuente del diagrama a un servicio de
 terceros**, ni con aviso.
@@ -71,11 +71,11 @@ liviano sin ir a nativo puro.
 Electron con React y CodeMirror 6. Declara explícitamente su postura:
 *"sandboxed renderer, context isolation, nodeIntegration: false, DOMPurify
 sanitization"*. Es la aplicación de escritorio, de las diez, que más se
-parece en criterio a Visor MD — piensa en el mismo problema, con otro motor.
+parece en criterio a Emdium — piensa en el mismo problema, con otro motor.
 
 **Lección de arquitectura, la más aplicable de toda la investigación**: esa
 frase describe un **proceso de renderizado separado del proceso con
-privilegios**, comunicados por un canal angosto. Visor MD v1 corre todo en
+privilegios**, comunicados por un canal angosto. Emdium v1 corre todo en
 un proceso, con un puente pywebview que expone métodos de Python
 directamente a JavaScript. Funciona y hasta ahora no se le encontró una
 vulnerabilidad de ese puente específicamente — pero es una superficie más
@@ -85,7 +85,7 @@ de mensajes angosto entre los dos, es exactamente la mejora que "mejorar
 mucho" la seguridad de la v1 debería significar.
 
 **Otra lección concreta**: manejo explícito de archivos grandes (streaming,
-parseo en Web Worker, virtualización sobre 20 MB). Visor MD v1 no tiene
+parseo en Web Worker, virtualización sobre 20 MB). Emdium v1 no tiene
 ninguna estrategia para eso — decisión consciente en su momento, pero un
 documento de 15-20 MB hoy renderiza sincrónico y podría trabar la interfaz.
 
@@ -101,11 +101,11 @@ los enlaces internos que apuntan a él se actualicen solos, pegar una imagen
 del portapapeles y que aparezca como archivo + enlace ya armado,
 autocompletar enlaces a otros documentos del mismo proyecto, navegar por
 un árbol de estructura. Son exactamente las funciones que le faltan a
-Visor MD v1 para pasar de "visor con edición" a "editor de verdad".
+Emdium v1 para pasar de "visor con edición" a "editor de verdad".
 
 **La lección de negocio, no de arquitectura, pero vale anotarla**: que
 JetBrains cobre justo por esas funciones es evidencia de que hay demanda
-real por edición de Markdown de nivel profesional. No cambia que Visor MD
+real por edición de Markdown de nivel profesional. No cambia que Emdium
 siga siendo libre — pero confirma que el hueco que se quiere llenar existe
 y alguien ya paga por llenarlo peor (encerrado en un IDE, no como
 herramienta standalone).
@@ -113,7 +113,7 @@ herramienta standalone).
 ## bytemd, hashmd, EasyMDE (+ fork de SteamDB) — lecciones de arquitectura de plugins
 
 Estos tres no son aplicaciones, son componentes para que un desarrollador
-externo arme su propio editor. Compararlos con Visor MD en seguridad no
+externo arme su propio editor. Compararlos con Emdium en seguridad no
 sería justo — la responsabilidad de sanitizar es de quien los usa, no del
 componente en sí. Aun así, hay una lección de arquitectura real:
 
@@ -122,7 +122,7 @@ lo integra tenga que acordarse de hacerlo, y lo logra porque su sistema de
 plugins opera sobre un **árbol sintáctico tipado** (remark/rehype), no
 sobre texto HTML crudo. Cada plugin transforma el árbol; la sanitización
 final es un único paso, al final, después de que todos los plugins ya
-corrieron. Es el mismo patrón que ya usa `render.js` en Visor MD v1 — un
+corrieron. Es el mismo patrón que ya usa `render.js` en Emdium v1 — un
 solo `clean()` con DOMPurify al final del pipeline — y confirma que es el
 patrón correcto para formalizar en la v2: **ningún renderizador o plugin
 inserta nada en el DOM salvo a través de ese único punto auditado**.
@@ -130,7 +130,7 @@ inserta nada en el DOM salvo a través de ese único punto auditado**.
 **EasyMDE es el contraejemplo a evitar**: ofrece un `sanitizerFunction`
 como opción, apagado por defecto. Seguridad opcional es seguridad que la
 mayoría de los que integran la librería nunca activa. La postura de
-Visor MD —sanitización obligatoria, sin forma de apagarla— es la correcta
+Emdium —sanitización obligatoria, sin forma de apagarla— es la correcta
 por contraste, y la v2 no debería aflojarla nunca, ni siquiera como
 configuración avanzada.
 
@@ -157,7 +157,7 @@ correr esa suerte.
 PWA sobre MarkedJS + Highlight.js + MathJax, sin ninguna mención de
 sanitización en su documentación. Es liviano y funciona en el navegador sin
 instalar nada, pero no se fija como programa predeterminado de Windows —
-rompe el objetivo central de Visor MD— y no hay evidencia de que trate el
+rompe el objetivo central de Emdium— y no hay evidencia de que trate el
 contenido como no confiable. Sirve como ejemplo de lo que "liviano" *no*
 alcanza a ser si no viene acompañado de una postura de seguridad explícita.
 

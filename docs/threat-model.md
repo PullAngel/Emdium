@@ -58,7 +58,7 @@ Un activo es algo cuyo daño importa.
 - usuario que ejecuta voluntariamente otro programa malicioso;
 - protección criptográfica de todo el disco.
 
-Excluirlos no significa que sean imposibles. Significa que Visor MD no puede
+Excluirlos no significa que sean imposibles. Significa que Emdium no puede
 resolverlos dentro de su alcance.
 
 ## Entradas

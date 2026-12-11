@@ -1,10 +1,10 @@
-# Visor MD para Android: preparación
+# Emdium para Android: preparación
 
 Estado: **futuro, no iniciado**. Este documento fija la dirección para que el
 trabajo de escritorio no cierre caminos y para que, cuando llegue el momento, la
 versión móvil sea el mismo producto con el mismo nombre, no una reescritura.
 
-## Qué sería Visor MD móvil
+## Qué sería Emdium móvil
 
 Una app simple y segura para **leer y editar ligeramente** Markdown en el
 teléfono o la tablet:

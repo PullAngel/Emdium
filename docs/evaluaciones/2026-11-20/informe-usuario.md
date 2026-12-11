@@ -1,4 +1,4 @@
-# Informe de usabilidad: Visor MD (Lucía, ronda 2)
+# Informe de usabilidad: Emdium (Lucía, ronda 2)
 
 Capturas en `C:\Dev\archivo\eval-ronda-2\usuario\capturas\` (por ejemplo `t4g.png`). Solo se usó `ui.ps1` sobre la copia `usuario`. Se creó `apuntes\resumen.md` y `apuntes\resumen.pdf`. Los scripts auxiliares `u.sh` y `a.sh` quedaron en `usuario\`.
 
@@ -15,7 +15,7 @@ Capturas en `C:\Dev\archivo\eval-ronda-2\usuario\capturas\` (por ejemplo `t4g.pn
 
 ## 2. Primera impresión (test de 5 segundos, `00-inicio.png`)
 
-- **¿Qué es?** «Un programa para leer y escribir apuntes, tipo bloc de notas, que se llama Visor MD.»
+- **¿Qué es?** «Un programa para leer y escribir apuntes, tipo bloc de notas, que se llama Emdium.»
 - **¿Qué se puede hacer?** Abrir una carpeta de apuntes, abrir un archivo o crear un apunte nuevo (tres botones grandes). Arriba hay tres modos: Leer, Editar y Comparar.
 - **¿Qué llama la atención?** El verde oscuro, tranquilo y ordenado. Los tres botones grandes. La barra de iconos de formato (B, I, etc.) que parece de Word.
 - **¿Qué no entiendo?**
@@ -23,7 +23,7 @@ Capturas en `C:\Dev\archivo\eval-ronda-2\usuario\capturas\` (por ejemplo `t4g.pn
   - Los atajos «Ctrl+Shift+O».
   - Qué es «Comparar».
   - La barra con «Estudio» e «Insertar».
-  - La frase «Abrir tus archivos .md con Visor MD · Configurar», que parece un enlace pero no sé qué hace.
+  - La frase «Abrir tus archivos .md con Emdium · Configurar», que parece un enlace pero no sé qué hace.
 
 ## 3. Tabla de tareas
 

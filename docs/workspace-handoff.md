@@ -2,7 +2,7 @@
 
 Fecha de consolidacion: 25 de agosto de 2026.
 
-Este documento conserva la fotografia historica del traspaso de Visor MD v2
+Este documento conserva la fotografia historica del traspaso de Emdium
 desde Claude Code hacia Codex. Se revisa con menos frecuencia que `AGENTS.md`.
 Su funcion es explicar de donde viene el estado actual, que se comprobo, que
 queda incompleto y por que existe el plan de recuperacion.
@@ -30,7 +30,7 @@ No se modifico codigo durante la fase de investigacion.
 
 ## Modelo mental consolidado
 
-Visor MD v2 quiere ser la aplicacion cotidiana para trabajar con Markdown y
+Emdium quiere ser la aplicacion cotidiana para trabajar con Markdown y
 texto inerte en una PC. Debe abrir tan rapido y sentirse tan liviana como el Bloc
 de notas, pero representar el documento con calidad editorial y ofrecer lectura,
 edicion, estudio, anotacion, comparacion, exportacion y navegacion de bovedas.
@@ -86,7 +86,7 @@ Rasgos rechazados:
 - parecido a una interfaz producida sin criterio;
 - reducido a un Bloc de notas con formato.
 
-Visor MD no busca:
+Emdium no busca:
 
 - incorporar un chatbot;
 - ejecutar documentos;
@@ -178,7 +178,7 @@ Ademas de Markdown, se desea reconocer texto inerte como:
 - `.csv`;
 - archivos de codigo.
 
-Se muestran como texto y nunca se ejecutan. Visor MD no intenta convertirse en
+Se muestran como texto y nunca se ejecutan. Emdium no intenta convertirse en
 un editor de programacion.
 
 El guardado debe preservar partes no editadas, incluida sintaxis desconocida, en
@@ -591,12 +591,12 @@ Leccion util: una aplicacion nativa rica puede ser compacta.
 
 Limite de la comparacion: usa C++ y servicios de Windows. Su tamano no se compara
 directamente con un binario Rust multiplataforma y su arquitectura no es la de
-Visor MD.
+Emdium.
 
 ### ThisIs-Developer/Markdown-Viewer
 
 Su interfaz y cantidad de funciones resultan sobrecargadas para la personalidad
-de Visor MD. Es util como referencia de espacios de trabajo, documentacion y
+de Emdium. Es util como referencia de espacios de trabajo, documentacion y
 limites visibles.
 
 Su arquitectura web, PWA y Neutralino y sus funciones con CDN, APIs y servicios
