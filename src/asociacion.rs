@@ -33,7 +33,7 @@ impl Root {
     }
 
     /// La de las pruebas: un rincón propio, lejos de las asociaciones reales.
-    #[cfg(test)]
+    #[cfg(all(test, windows))]
     pub(crate) fn test() -> Self {
         Self(r"HKCU\Software\EmdiumPrueba\Classes".to_string())
     }
@@ -106,7 +106,7 @@ mod sistema {
             .unwrap_or(false)
     }
 
-    #[cfg_attr(not(test), allow(dead_code))]
+    #[cfg_attr(not(all(test, windows)), allow(dead_code))]
     pub(super) fn default_value(key: &str) -> Option<String> {
         let output = run(&["query", key, "/ve"]).ok()?;
         output
@@ -151,7 +151,7 @@ mod sistema {
     pub(super) fn has_value(_: &str, _: &str) -> bool {
         false
     }
-    #[cfg_attr(not(test), allow(dead_code))]
+    #[cfg_attr(not(all(test, windows)), allow(dead_code))]
     pub(super) fn default_value(_: &str) -> Option<String> {
         None
     }
@@ -209,7 +209,7 @@ pub(crate) fn is_registered(root: &Root, extension: &str) -> bool {
 
 /// El comando registrado, leído del registro; sirve para comprobar a qué
 /// ejecutable apunta.
-#[cfg_attr(not(test), allow(dead_code))]
+#[cfg_attr(not(all(test, windows)), allow(dead_code))]
 pub(crate) fn registered_command(root: &Root) -> Option<String> {
     sistema::default_value(&root.key(&format!(r"{PROG_ID}\shell\open\command")))
 }
