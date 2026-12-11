@@ -40,7 +40,7 @@ no lo usan. Debe funcionar offline y no enviar texto.
 Visualización secundaria. Solo entra si usuarios reales demuestran que mejora la
 navegación más que backlinks y búsqueda.
 
-### Referencias de bloque creadas por Visor MD
+### Referencias de bloque creadas por Emdium
 
 Requieren identidad estable de fragmentos y una política compatible con Obsidian.
 Navegar referencias existentes puede llegar antes.
@@ -76,10 +76,10 @@ La revisión futura parte de las políticas de [`security.md`](security.md), el
 [`design.md`](design.md); no amplía sus garantías ni sustituye los controles y
 verificaciones de seguridad ya exigidos para v2.0.
 
-### Teclado virtual compatible con Visor MD
+### Teclado virtual compatible con Emdium
 
 Investigar si un teclado virtual aporta utilidad real en los flujos de escritura
-de Visor MD antes de decidir si se crea y se agrega. La evaluación debe cubrir:
+de Emdium antes de decidir si se crea y se agrega. La evaluación debe cubrir:
 
 - **Caso de uso y alternativas:** qué tarea concreta mejora, para quién y si el
   teclado en pantalla del sistema u otra solución existente ya la resuelve.
@@ -120,7 +120,7 @@ Agenda propuesta:
    las guías y controles pertinentes para una app nativa de escritorio, registrar
    fuente, versión o fecha y justificar lo no aplicable; no trasladar listas web
    o móviles completas ni presentar la revisión como una certificación.
-3. Identificar dónde Visor MD o una app de su ecosistema podría aportar más
+3. Identificar dónde Emdium o una app de su ecosistema podría aportar más
    seguridad y control sobre los dispositivos del usuario: permisos acotados,
    datos locales, decisiones visibles y transferencias explícitas entre apps.
    Separar lo que corresponde al núcleo, a un componente opcional y al sistema

@@ -59,7 +59,7 @@ switch ($Cmd) {
    if ($File) { $psi.Arguments = "`"$File`"" }
    $psi.UseShellExecute = $false
    $psi.EnvironmentVariables["LOCALAPPDATA"] = $profile
-   $psi.EnvironmentVariables["VISOR_EVAL"] = "1"
+   $psi.EnvironmentVariables["EMDIUM_EVAL"] = "1"
    [System.Diagnostics.Process]::Start($psi) | Out-Null
    Start-Sleep 3; $h = Win
    if ($Width -gt 0) { [U]::SetWindowPos($h,[IntPtr]0,40,40,$Width,$Height,0x14) | Out-Null; Start-Sleep -m 500 }

@@ -1,4 +1,4 @@
-# Informe de QA de UI/UX: Visor MD (build de evaluación)
+# Informe de QA de UI/UX: Emdium (build de evaluación)
 
 Evaluadora: QA manual sénior de UI/UX. Fecha: 2026-11-14. Copia evaluada: `qa`.
 Capturas en `capturas\` (los nombres `z-*` son ampliaciones y los `m-*` son montajes de varias capturas).
@@ -7,7 +7,7 @@ Capturas en `capturas\` (los nombres `z-*` son ampliaciones y los `m-*` son mont
 
 ## 1. Resumen ejecutivo
 
-**Calificación global de UX: 6/10.** Visor MD tiene una base visual cuidada: buena tipografía de lectura, tema de noche con contraste alto, un diálogo de cierre ejemplar, una paleta de acciones potente y un foco de teclado visible en las barras. Sin embargo, la interacción falla en varios puntos básicos y el lenguaje no está pensado para su público, que son estudiantes que no saben Markdown.
+**Calificación global de UX: 6/10.** Emdium tiene una base visual cuidada: buena tipografía de lectura, tema de noche con contraste alto, un diálogo de cierre ejemplar, una paleta de acciones potente y un foco de teclado visible en las barras. Sin embargo, la interacción falla en varios puntos básicos y el lenguaje no está pensado para su público, que son estudiantes que no saben Markdown.
 
 Los 5 problemas principales:
 1. **QA-01 (S1).** No pude escribir en los campos de búsqueda, ni en el documento ni en la carpeta. R12 y la mitad de R13 quedaron sin poder completarse.

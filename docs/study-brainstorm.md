@@ -299,5 +299,5 @@ Contra un presupuesto de 7 MB de binario, meter 2 MB de diccionarios y 8-9 MB
 de RAM al núcleo no cierra.
 
 **Decisión: componente descargable, futuro.** Quien lo quiera lo baja; quien no,
-mantiene su Visor MD liviano. Es exactamente el mismo trato que la IA local, y
+mantiene su Emdium liviano. Es exactamente el mismo trato que la IA local, y
 por la misma razón.

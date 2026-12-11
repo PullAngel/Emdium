@@ -1,7 +1,7 @@
 # Revisión UX posterior al QA manual
 
 Fecha: 1 de septiembre de 2026. Esta nota convierte el feedback de uso en un
-plan de producto. Complementa `design.md`; no autoriza a convertir Visor MD en
+plan de producto. Complementa `design.md`; no autoriza a convertir Emdium en
 un IDE ni en una réplica de Obsidian.
 
 ## Hallazgos confirmados

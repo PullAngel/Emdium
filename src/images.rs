@@ -147,7 +147,7 @@ mod tests {
     #[test]
     fn lee_un_archivo_png_acotado_sin_confiar_en_la_extension() {
         let path = std::env::temp_dir().join(format!(
-            "visor-md-image-{}-{}.bin",
+            "emdium-image-{}-{}.bin",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

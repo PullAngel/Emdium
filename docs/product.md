@@ -2,7 +2,7 @@
 
 ## Definición
 
-Visor MD v2 es una aplicación nativa para leer, editar y estudiar Markdown y
+Emdium es una aplicación nativa para leer, editar y estudiar Markdown y
 otros archivos de texto inerte. Combina apertura inmediata, presentación
 editorial, edición fiel, integración con bóvedas y seguridad por construcción.
 
@@ -27,7 +27,7 @@ predecible para quien depende de su sintaxis y estructura.
 
 ## Promesa
 
-Visor MD debe abrir un `.md` con la inmediatez de una aplicación de texto simple,
+Emdium debe abrir un `.md` con la inmediatez de una aplicación de texto simple,
 mostrarlo como un documento terminado y permitir corregirlo sin romper lo que
 otra herramienta o una IA necesita leer después.
 
@@ -93,7 +93,7 @@ Reglas:
 
 ## Estudio
 
-Visor MD aprovecha el propio documento antes de crear sistemas paralelos.
+Emdium aprovecha el propio documento antes de crear sistemas paralelos.
 
 Funciones buscadas:
 
@@ -109,11 +109,11 @@ Funciones buscadas:
 
 Usar sintaxis compatible con Obsidian cuando exista. Los datos que no encajen en
 Markdown pueden vivir en sidecars documentados. No crear sintaxis exclusiva de
-Visor MD.
+Emdium.
 
 ## Trabajo con IA
 
-Visor MD no incorpora un modelo de IA.
+Emdium no incorpora un modelo de IA.
 
 Ayudas previstas:
 
@@ -128,7 +128,7 @@ El producto optimiza el formato y el flujo, no reemplaza a la herramienta de IA.
 
 ## Obsidian y segundo cerebro
 
-Visor MD es un buen ciudadano dentro de bóvedas existentes.
+Emdium es un buen ciudadano dentro de bóvedas existentes.
 
 Esencial:
 
@@ -212,7 +212,7 @@ v2.0 no justifica construir todo simultáneamente.
 
 ## Criterio de éxito
 
-Visor MD cumple su propósito cuando:
+Emdium cumple su propósito cuando:
 
 - se convierte en la aplicación predeterminada para Markdown y texto seguro;
 - se usa habitualmente para estudiar;

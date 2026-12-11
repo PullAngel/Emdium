@@ -21,8 +21,8 @@ Quiero una mejor fluidez en los botones de "leer/editar/comparar". Una animació
 13. Si en la numeración ya tienes una lista, digamos del 1 al 10, y quieres agregar un párrafo entre 5 y 6, se va a generar el 6 en el editor, pero el siguiente número seguirá siendo 6 en el modo edición, y en el modo lectura sí se refleja el número correcto. Lo cual además del error previo, genera inconsistencia entre los 2 modos y creo que después se rompe. 
 Importante: en el modo comprarar o editar no se ven los resaltados ni las marcas. Arreglar.
 
-<!-- visor-md:anotaciones v1
-Anotaciones personales de estudio hechas con Visor MD (subrayados y marcas de libro). No forman parte del texto del documento; cada línea cita el fragmento al que se refiere.
+<!-- emdium:anotaciones v1
+Anotaciones personales de estudio hechas con Emdium (subrayados y marcas de libro). No forman parte del texto del documento; cada línea cita el fragmento al que se refiere.
 {"id":"a2","tipo":"subrayado","color":"violeta","pos":151,"antes":"do.\n2. Unificar el botón de \"Sub","cita":"rayar la selección \" y \"color de subrayado\". Un solo botón al cual podemos desplegar para los colores,","despues":" como en word.\\\n3. Agrega un sel"}
 {"id":"a1","tipo":"subrayado","color":"amarillo","pos":253,"antes":"emos desplegar para los colores,","cita":" como en word.","despues":"\\\n3. Agrega un selector de color"}
 {"id":"a6","tipo":"marca","color":"violeta","forma":"barra","pos":269,"antes":"ara los colores, como en word.\\\n","cita":"3. Agrega un selector de colores de verdad, no s","despues":"olo entre 5 opciones. PEro que t"}

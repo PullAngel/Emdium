@@ -1,4 +1,4 @@
-# Informe de QA manual de UI/UX: Visor MD
+# Informe de QA manual de UI/UX: Emdium
 
 Evaluación del 20 de noviembre de 2026 (prompt de la ronda 2). QA manual sénior de UI/UX, primera vez con la aplicación. Fuentes: la hoja de requerimientos y la app en ejecución. No se leyó código ni documentación. Las capturas están en `C:\Dev\archivo\eval-ronda-2\qa\capturas\`.
 
@@ -6,7 +6,7 @@ Evaluación del 20 de noviembre de 2026 (prompt de la ronda 2). QA manual sénio
 
 **Calificación UX: 7 de 10.**
 
-Visor MD tiene una base sólida y cuidada. El lenguaje visual «Papel y tinta» es coherente. La tipografía de lectura es muy buena. Casi todos los menús, paneles y diálogos se comportan con criterio. Los diálogos propios son claros y Esc siempre elige la opción segura. Copiar confirma sin ruido, el índice flotante es útil y la ventana de 640×480 se adapta bien.
+Emdium tiene una base sólida y cuidada. El lenguaje visual «Papel y tinta» es coherente. La tipografía de lectura es muy buena. Casi todos los menús, paneles y diálogos se comportan con criterio. Los diálogos propios son claros y Esc siempre elige la opción segura. Copiar confirma sin ruido, el índice flotante es útil y la ventana de 640×480 se adapta bien.
 
 Lo que baja la nota es lo siguiente:
 - un defecto visible al dividir la ventana;
@@ -244,7 +244,7 @@ No se encontró ningún hallazgo S1 (pérdida de datos o bloqueo).
   - Abre con el selector en «Editar» y la barra de formato completa sobre una pantalla de bienvenida sin documento (01).
   - La barra de estado dice «0 palabras · 0 caracteres · Lín 1, Col 1 · Edición · nuevo».
   - El aviso de protección «Más detalles» desaparece en pocos segundos (04).
-  - El enlace «Abrir tus archivos .md con Visor MD · Configurar» desaparece para siempre tras cerrar el diálogo con Esc (05b).
+  - El enlace «Abrir tus archivos .md con Emdium · Configurar» desaparece para siempre tras cerrar el diálogo con Esc (05b).
   - El diálogo de registro se entiende, pero «Quitar / Cancelar / Registrar» no aclara que Esc no registra.
 - **Evidencia:** 01, 04, 05, 05b.
 - **Recomendación:** ocultar edición en la bienvenida, aviso persistente hasta cerrarlo y conservar el enlace.

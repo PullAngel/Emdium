@@ -1,4 +1,4 @@
-# Contribuir a Visor MD v2
+# Contribuir a Emdium
 
 > **Contribuciones de código: cerradas por ahora.** Se aceptan issues con
 > reportes, ideas y feedback de uso, pero todavía no se reciben pull requests

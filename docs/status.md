@@ -21,7 +21,7 @@ con causa raíz de los defectos abiertos y el orden de trabajo vigente, está en
 
 ## Resumen
 
-Visor MD v2 ya es una base nativa de uso diario en desarrollo: abre Markdown y
+Emdium ya es una base nativa de uso diario en desarrollo: abre Markdown y
 texto inerte, conserva varios documentos, edita y guarda con protección ante
 conflictos, ofrece vista dividida y recorre una carpeta autorizada mediante una
 VFS acotada. La referencia anterior a Codex permanece intacta en

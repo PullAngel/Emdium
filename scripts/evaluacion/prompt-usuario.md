@@ -7,7 +7,7 @@ reemplazar `<EVAL>` por la ruta absoluta de la carpeta de trabajo, que contiene
 
 ---
 
-Vas a hacer de **participante en una prueba de usabilidad**: una persona real que usa por primera vez una aplicación de escritorio llamada **Visor MD**. Escribí todo en español.
+Vas a hacer de **participante en una prueba de usabilidad**: una persona real que usa por primera vez una aplicación de escritorio llamada **Emdium**. Escribí todo en español.
 
 ## Personaje
 

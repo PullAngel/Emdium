@@ -1,4 +1,4 @@
-"""Reproduce y verifica las fuentes embebidas de Visor MD.
+"""Reproduce y verifica las fuentes embebidas de Emdium.
 
 Requiere Python 3 y fonttools 4.63.0. Sin argumentos trabaja en una carpeta
 temporal y no modifica el repositorio. ``--write`` reemplaza los cuatro
@@ -90,7 +90,7 @@ def source_url(path: str) -> str:
 def download(job: FontJob, destination: Path) -> None:
     request = urllib.request.Request(
         source_url(job.source),
-        headers={"User-Agent": "visor-md-font-reproducer/1"},
+        headers={"User-Agent": "emdium-font-reproducer/1"},
     )
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read(job.source_size + 1)
@@ -141,7 +141,7 @@ def main() -> int:
     assets = repo / "assets" / "fonts"
     generated: list[tuple[FontJob, Path]] = []
 
-    with tempfile.TemporaryDirectory(prefix="visor-md-fonts-") as raw_temp:
+    with tempfile.TemporaryDirectory(prefix="emdium-fonts-") as raw_temp:
         temporary = Path(raw_temp)
         for index, job in enumerate(JOBS):
             source = temporary / f"source-{index}.ttf"

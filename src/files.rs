@@ -112,7 +112,7 @@ impl TextMetadata {
         }
     }
 
-    /// Reconstruye exactamente la codificación UTF-8 que Visor MD admite.
+    /// Reconstruye exactamente la codificación UTF-8 que Emdium admite.
     /// Los EOL pertenecen a `source`: el editor inserta el estilo observado,
     /// pero no normaliza las líneas ya existentes ni las mixtas.
     #[cfg(test)]
@@ -205,7 +205,7 @@ impl fmt::Display for FileSaveError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Conflict => formatter
-                .write_str("el archivo cambió fuera de Visor MD; no se sobrescribió ningún dato"),
+                .write_str("el archivo cambió fuera de Emdium; no se sobrescribió ningún dato"),
             Self::NotAFile => formatter.write_str("el destino no es un archivo normal"),
             Self::WrittenButUnverified { source } => write!(
                 formatter,
@@ -478,7 +478,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("el reloj del sistema es posterior a UNIX_EPOCH")
             .as_nanos();
-        let path = std::env::temp_dir().join(format!("visor-md-{name}-{nonce}.tmp"));
+        let path = std::env::temp_dir().join(format!("emdium-{name}-{nonce}.tmp"));
         fs::write(&path, bytes).expect("se puede preparar una fixture temporal");
         path
     }
@@ -694,7 +694,7 @@ mod tests {
         }
     }
 
-    const BLOQUE_DE_PRUEBA: &str = "<!-- visor-md:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
+    const BLOQUE_DE_PRUEBA: &str = "<!-- emdium:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
 
     #[test]
     fn el_bloque_de_anotaciones_viaja_aparte_y_se_guarda_con_los_mismos_bytes() {

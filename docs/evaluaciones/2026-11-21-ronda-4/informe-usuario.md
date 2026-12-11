@@ -1,4 +1,4 @@
-# Informe de usabilidad: Visor MD (ronda 4), Lucía
+# Informe de usabilidad: Emdium (ronda 4), Lucía
 
 Participante: Lucía, 21 años, 2.º de Biología. Sesión con la copia `usuario`, ventana de 1280x720. Capturas en `C:\Dev\archivo\eval-ronda-4\usuario\capturas\`. Todo lo escrito sale de lo observado en pantalla.
 
@@ -17,7 +17,7 @@ Participante: Lucía, 21 años, 2.º de Biología. Sesión con la copia `usuario
 
 Captura: `00-inicio.png`.
 
-- **¿Qué es esta app?** «Un lector y editor de apuntes, algo parecido a Word o a las notas del celu, pero oscuro y verde. Dice "Visor MD", no sé qué es MD.»
+- **¿Qué es esta app?** «Un lector y editor de apuntes, algo parecido a Word o a las notas del celu, pero oscuro y verde. Dice "Emdium", no sé qué es MD.»
 - **¿Qué se puede hacer?** «Abrir una carpeta de apuntes, abrir un archivo o hacer un apunte nuevo. Arriba hay Leer, Editar y Comparar, y una barra con negrita, cursiva y cosas así, como en Word.»
 - **¿Qué me llama la atención?** «Los tres botones grandes de la bienvenida me dicen por dónde empezar. Los textos son cortos y en español de acá ("buscás", "escribí").»
 - **¿Qué no entiendo?** «"MD" y "Comparar". Los iconitos de arriba no dicen qué hacen. Los "Ctrl+Shift+O" me dan igual. El ">_" parece una consola, ¿es para programadores?»

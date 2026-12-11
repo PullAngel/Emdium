@@ -52,7 +52,7 @@ alternativo para no interferir con un ejecutable anterior abierto:
 
 ```powershell
 cargo build --locked --release --target-dir target/qa-build
-& .\target\qa-build\release\visor-md.exe .\tests\fixtures\sprint1-visual.md --bench=0
+& .\target\qa-build\release\emdium.exe .\tests\fixtures\sprint1-visual.md --bench=0
 ```
 
 | Medida | Resultado |
@@ -763,15 +763,15 @@ el tiempo de compilación a la apertura:
 
 ```powershell
 cargo build --release
-& ".\target\release\visor-md.exe" documento.md --bench=240
+& ".\target\release\emdium.exe" documento.md --bench=240
 ```
 
 ```powershell
-& ".\target\release\visor-md.exe" documento.md --bench=0
+& ".\target\release\emdium.exe" documento.md --bench=0
 ```
 
 ```powershell
-& ".\target\release\visor-md.exe" documento.md --bench=0 --exacto
+& ".\target\release\emdium.exe" documento.md --bench=0 --exacto
 ```
 
 Las mediciones se acumulan en memoria y se imprimen recién al salir. No es un

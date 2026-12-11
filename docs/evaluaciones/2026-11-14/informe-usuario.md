@@ -1,4 +1,4 @@
-# Prueba de usabilidad: Visor MD, participante «Lucía»
+# Prueba de usabilidad: Emdium, participante «Lucía»
 
 **Participante simulada:** Lucía, 21 años, estudiante de Biología. Usa Word, Google Docs y WhatsApp. No conoce Markdown.
 **Fecha:** 2026-11-14. **Copia de la app:** `usuario`, con perfil limpio y ventana de 1280×760.

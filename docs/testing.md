@@ -1,7 +1,7 @@
 # Estrategia de QA
 
 QA significa aseguramiento de calidad. No consiste solamente en buscar errores al
-final. En Visor MD implica definir qué debe ser cierto, construir evidencia y
+final. En Emdium implica definir qué debe ser cierto, construir evidencia y
 detener una entrega cuando esa evidencia no alcanza.
 
 ## Objetivos
@@ -242,7 +242,7 @@ que no conserva modelo, rangos y representación.
 
 El corpus incorpora una selección trazable a CommonMark 0.31.2: ejemplos 16
 (salto forzado) y 20 (autolink con escape). Se verifican contra el modelo nativo
-de Visor MD, no contra HTML: la aplicación no es un navegador. La selección se
+de Emdium, no contra HTML: la aplicación no es un navegador. La selección se
 ampliará de acuerdo con las capacidades que lleguen al renderer; no se declarará
 conformidad completa hasta ejecutar una suite oficial compatible.
 
@@ -327,7 +327,7 @@ rompe la prueba.
   `kompari review tests/visual/referencia target/visual/actual` las muestra
   lado a lado.
 - **Cambio deliberado.** Se regeneran con
-  `VISOR_BLESS=1 cargo test visual`, se revisan con `kompari` o a ojo y se
+  `EMDIUM_BLESS=1 cargo test visual`, se revisan con `kompari` o a ojo y se
   confirman en el mismo commit que el cambio visual, diciendo qué escenas
   cambiaron y por qué. Nunca se aprueban sin mirarlas.
 - **Plataforma.** Las referencias se generaron en Windows. En otras

@@ -2,7 +2,7 @@
 
 ## Estado
 
-Esta idea fue reemplazada por el ADR-21. Visor MD no incorpora un modelo de IA
+Esta idea fue reemplazada por el ADR-21. Emdium no incorpora un modelo de IA
 local o remoto.
 
 Se conserva el documento porque explica una alternativa evaluada y por qué se
@@ -23,7 +23,7 @@ compatibilidad, permisos, modelos grandes y una nueva superficie de entrada.
 
 ## Motivo de la decisión actual
 
-El usuario principal ya trabaja con herramientas de IA. Visor MD aporta más valor
+El usuario principal ya trabaja con herramientas de IA. Emdium aporta más valor
 si prepara y conserva buenos documentos que si duplica esas herramientas.
 
 La decisión actual permite:

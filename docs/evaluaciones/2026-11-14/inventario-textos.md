@@ -117,12 +117,12 @@ imperativo de tuteo en las etiquetas, los diálogos o los avisos.
 ## Diálogos (`src/dialog.rs`)
 
 - `dialog.rs:91` Recuperación activada
-- `dialog.rs:92` Visor MD guarda una copia de lo que no guardaste en tu perfil de usuario, para recuperarlo tras un cierre inesperado. La copia es texto sin cifrar, no reemplaza a Guardar y nunca se escribe dentro de tu carpeta de apuntes.
+- `dialog.rs:92` Emdium guarda una copia de lo que no guardaste en tu perfil de usuario, para recuperarlo tras un cierre inesperado. La copia es texto sin cifrar, no reemplaza a Guardar y nunca se escribe dentro de tu carpeta de apuntes.
 - `dialog.rs:104` ¿Desactivar la recuperación?
 - `dialog.rs:105` La recuperación guarda copias sin cifrar de los documentos con cambios. Sin ella, un cierre inesperado puede perder lo que no guardaste. Al desactivarla se borran las copias de esta sesión.
 - `dialog.rs:113` Mantener activa
-- `dialog.rs:124` El archivo cambió fuera de Visor MD mientras tenías cambios sin guardar. Si recargás, tu versión queda en una recuperación antes de reemplazarla.
-- `dialog.rs:126` El archivo cambió fuera de Visor MD. Podés recargar la versión nueva o seguir con la que ves ahora.
+- `dialog.rs:124` El archivo cambió fuera de Emdium mientras tenías cambios sin guardar. Si recargás, tu versión queda en una recuperación antes de reemplazarla.
+- `dialog.rs:126` El archivo cambió fuera de Emdium. Podés recargar la versión nueva o seguir con la que ves ahora.
 - `dialog.rs:129` El archivo cambió en el disco
 - `dialog.rs:133` Guardar una copia
 - `dialog.rs:138` Mantener la mía
@@ -144,7 +144,7 @@ imperativo de tuteo en las etiquetas, los diálogos o los avisos.
 - `dialog.rs:236` Tenés cambios sin guardar en:
 - `dialog.rs:238` Si cerrás sin guardar, quedan en recuperaciones que podés abrir al volver.
 - `dialog.rs:240` La recuperación está desactivada: si cerrás sin guardar, esos cambios se pierden.
-- `dialog.rs:243` ¿Cerrar Visor MD?
+- `dialog.rs:243` ¿Cerrar Emdium?
 - `dialog.rs:247` Cerrar sin guardar
 - `dialog.rs:253` Guardar todo
 - `dialog.rs:264` ¿Mostrar esta imagen local?
@@ -184,7 +184,7 @@ imperativo de tuteo en las etiquetas, los diálogos o los avisos.
 - `main.rs:8873` No se pudo abrir la carpeta de apuntes
 - `main.rs:8888` La carpeta de apuntes cambió: Ctrl+Shift+I actualiza el índice
 - `main.rs:8944` el destino externo volvió a estar disponible
-- `main.rs:8949` no se pudo comprobar si el archivo cambió fuera de Visor MD
+- `main.rs:8949` no se pudo comprobar si el archivo cambió fuera de Emdium
 - `main.rs:8986` PNG local cargado: {} × {} · Escape para cerrar
 - `main.rs:9103` Tus cambios sin guardar se protegen en este equipo · Más detalles
 - `main.rs:9107` La recuperación de cambios no está disponible en esta cuenta: guardá seguido

@@ -28,7 +28,7 @@ fuente: <mark onclick="alert(1)">no se interpreta</mark>.
 
 ```rust
 fn main() {
-    println!("Visor MD");
+    println!("Emdium");
 }
 ```
 

@@ -12,7 +12,7 @@ documento, no usa HTML arbitrario, no carga imágenes remotas y nunca cambia la
 fuente abierta. Un fallo deja intacto el documento y no debe reemplazar una
 salida existente sin una operación atómica verificable.
 
-La fidelidad de PDF no justifica convertir Visor MD en un navegador: quedan
+La fidelidad de PDF no justifica convertir Emdium en un navegador: quedan
 fuera WebView, HTML ejecutable, CSS de terceros y recursos secundarios
 automáticos.
 
@@ -29,7 +29,7 @@ automáticos.
 - [`genpdf` 0.2](https://docs.rs/genpdf/latest/genpdf/) se descarta por ahora:
   su propia documentación informa que incorpora familias de fuentes completas,
   con un coste aproximado de 100 a 200 KiB por fuente o 500 a 1.000 KiB por
-  familia. Ese comportamiento choca con el presupuesto de Visor MD.
+  familia. Ese comportamiento choca con el presupuesto de Emdium.
 
 ### DOCX
 

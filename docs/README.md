@@ -1,4 +1,4 @@
-# Documentación de Visor MD v2
+# Documentación de Emdium
 
 Esta carpeta contiene especificaciones vivas, evidencia verificable e
 investigación histórica. No todos los documentos tienen la misma autoridad.
@@ -92,7 +92,7 @@ estudio. Cuando contradiga `product.md`, `features.md` o un ADR posterior,
 prevalece la decisión viva más reciente.
 
 [`inference.md`](inference.md) registra una exploración histórica de IA local.
-La decisión actual es no incorporar IA propia en Visor MD.
+La decisión actual es no incorporar IA propia en Emdium.
 
 ## Regla de mantenimiento
 

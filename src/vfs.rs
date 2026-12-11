@@ -273,7 +273,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("el reloj es válido")
             .as_nanos();
-        let root = std::env::temp_dir().join(format!("visor-md-vfs-{nonce}"));
+        let root = std::env::temp_dir().join(format!("emdium-vfs-{nonce}"));
         fs::create_dir_all(root.join("apuntes")).expect("se crea la fixture");
         fs::write(root.join("apuntes").join("redes.md"), "# redes").expect("se crea el documento");
         root
@@ -410,7 +410,7 @@ mod tests {
 
         let root = fixture_root();
         let outside = std::env::temp_dir().join(format!(
-            "visor-md-vfs-outside-{}",
+            "emdium-vfs-outside-{}",
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .expect("el reloj es válido")
@@ -450,7 +450,7 @@ mod tests {
     fn un_documento_fuera_de_la_raiz_no_obtiene_acceso_a_la_boveda() {
         let root = fixture_root();
         let outside = std::env::temp_dir().join(format!(
-            "visor-md-outside-{}-{}.md",
+            "emdium-outside-{}-{}.md",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

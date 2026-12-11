@@ -39,7 +39,7 @@ funciona sobre bosque se lava sobre papel.
 Regla explícita para decidir dónde va cada función nueva, nacida de comparar
 los dos extremos de la investigación: ThisIs-Developer pone todo a la vista
 siempre y se ve sobrecargado; Tinta, en el otro extremo, deja tan poco visible
-que a Angel le pareció "una terminal", sin calidez de interfaz. Visor MD v2 no
+que a Angel le pareció "una terminal", sin calidez de interfaz. Emdium no
 quiere ninguno de los dos.
 
 Cuatro niveles, del más visible al más escondido:

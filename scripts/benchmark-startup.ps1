@@ -61,7 +61,7 @@ try {
         }
     }
 
-    $exe = Get-Item -LiteralPath ".\target\release\visor-md.exe"
+    $exe = Get-Item -LiteralPath ".\target\release\emdium.exe"
     $documentPath = (Resolve-Path -LiteralPath $Document).Path
     $samples = @()
 

@@ -17,7 +17,7 @@ aparecen en pantalla.
   Nunca se aplican en `main`.
   1. Los diálogos de archivo leen la respuesta de
      `%LOCALAPPDATA%\eval-dialogo.txt`, que se escribe con `ui.ps1 -Cmd answer`.
-  2. Con `VISOR_EVAL=1`, el puntero simulado sobrevive a `CursorLeft`.
+  2. Con `EMDIUM_EVAL=1`, el puntero simulado sobrevive a `CursorLeft`.
   3. Un clic sin puntero conocido no redimensiona la ventana. Este cambio
      también entra en `main` como corrección en la fase 1 del plan.
 - `apuntes/`: carpeta de notas de muestra usada por los dos perfiles.

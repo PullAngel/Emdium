@@ -1,4 +1,4 @@
-// Visor MD v2
+// Emdium
 //
 // Núcleo nativo. Abre un .md, lo parsea con comrak, lo maqueta con parley y lo
 // dibuja con tiny-skia sobre una ventana winit + softbuffer. Incluye edición
@@ -2521,7 +2521,7 @@ impl AppAction {
             Self::SplitDocumentBelow => "Dividir abajo con otra pestaña",
             Self::ToggleTheme => "Cambiar tema día o noche · Ctrl+Shift+D",
             Self::ToggleReduceMotion => "Activar o desactivar movimiento reducido",
-            Self::AssociateFiles => "Abrir archivos con Visor MD…",
+            Self::AssociateFiles => "Abrir archivos con Emdium…",
             Self::MoveTabToNewWindow => "Mover pestaña a una ventana nueva",
             Self::MoveTabToOtherWindow => "Mover pestaña a otra ventana",
             Self::ToggleOpenExternalInExisting => "Abrir archivos externos en la ventana abierta",
@@ -4303,7 +4303,7 @@ fn callout_prefix(text: &str) -> Option<(CalloutKind, usize)> {
 }
 
 /// Una lista de conceptos se guarda como Markdown común para poder reutilizarla
-/// en Obsidian, Git o cualquier lector sin conocer estado privado de Visor MD.
+/// en Obsidian, Git o cualquier lector sin conocer estado privado de Emdium.
 fn study_concept_list_template(eol: &str) -> String {
     format!(
         "## Conceptos clave{eol}{eol}- **Concepto:** definición breve y precisa{eol}- **Concepto:** relación o ejemplo"
@@ -6554,7 +6554,7 @@ fn window_title(
         .map(|notice| format!(" · {notice}"))
         .unwrap_or_default();
     let dirty = if dirty { " *" } else { "" };
-    format!("Visor MD v2 · {path}{dirty}{mode}{notice}")
+    format!("Emdium · {path}{dirty}{mode}{notice}")
 }
 
 fn safe_mode_label(reason: Degradation) -> String {
@@ -10803,7 +10803,7 @@ impl ApplicationHandler<AppEvent> for App {
                     Err(error) => {
                         self.log.push(format!("[archivos] {error}"));
                         self.set_notice(
-                            "no se pudo comprobar si el archivo cambió fuera de Visor MD",
+                            "no se pudo comprobar si el archivo cambió fuera de Emdium",
                         );
                     }
                 }
@@ -13032,7 +13032,7 @@ impl App {
         }
     }
 
-    /// «Registrar» del diálogo de tipos de archivo: agrega Visor MD a «Abrir
+    /// «Registrar» del diálogo de tipos de archivo: agrega Emdium a «Abrir
     /// con» y abre Configuración para que la persona lo confirme.
     fn register_file_types(&mut self) {
         let extensions: Vec<&str> = asociacion::MARKDOWN
@@ -13047,17 +13047,17 @@ impl App {
             Ok(()) => {
                 if asociacion::open_default_apps_settings().is_ok() {
                     self.set_notice(
-                        "Visor MD quedó en «Abrir con»: elegilo como predeterminado en Configuración",
+                        "Emdium quedó en «Abrir con»: elegilo como predeterminado en Configuración",
                     );
                 } else {
                     self.set_notice(
-                        "Visor MD quedó en «Abrir con»: elegilo con clic derecho > Abrir con",
+                        "Emdium quedó en «Abrir con»: elegilo con clic derecho > Abrir con",
                     );
                 }
             }
             Err(error) => {
                 self.log.push(format!("[asociación] {error}"));
-                self.set_notice("No se pudo registrar Visor MD en «Abrir con»");
+                self.set_notice("No se pudo registrar Emdium en «Abrir con»");
             }
         }
     }
@@ -13078,10 +13078,10 @@ impl App {
             .copied()
             .collect();
         match asociacion::unregister(&asociacion::Root::user(), &extensions) {
-            Ok(()) => self.set_notice("Visor MD ya no figura en «Abrir con»"),
+            Ok(()) => self.set_notice("Emdium ya no figura en «Abrir con»"),
             Err(error) => {
                 self.log.push(format!("[asociación] {error}"));
-                self.set_notice("No se pudo quitar Visor MD de «Abrir con»");
+                self.set_notice("No se pudo quitar Emdium de «Abrir con»");
             }
         }
     }
@@ -15993,7 +15993,7 @@ impl App {
     }
 
     /// Una pestaña que se suelta fuera de la ventana sale de ella: si cae sobre
-    /// otra ventana de Visor MD, va a esa; si no, a una ventana nueva. Devuelve
+    /// otra ventana de Emdium, va a esa; si no, a una ventana nueva. Devuelve
     /// `true` si había una pestaña arrastrada y se soltó fuera.
     /// El cursor salió de la ventana. Con una pestaña (o un panel) arrastrada
     /// no se olvida el arrastre ni la posición: Windows sigue entregando el
@@ -16044,7 +16044,7 @@ impl App {
     }
 
     /// Saca la pestaña activa hacia el punto de la pantalla: sobre otra ventana
-    /// de Visor MD la envía a ella; en el vacío abre una ventana nueva.
+    /// de Emdium la envía a ella; en el vacío abre una ventana nueva.
     fn tear_out_active_tab(&mut self, screen: (i32, i32)) {
         let movable = match self.movable_tab() {
             Ok(movable) => movable,
@@ -27226,9 +27226,7 @@ texto",
         // El nombre que se propone al guardar sale del título.
         assert_eq!(app.document.suggested_stem(), "Otro tema");
         // Un archivo guardado conserva el nombre de su archivo.
-        app.document.path = r"C:
-otas\clase.md"
-            .to_string();
+        app.document.path = Path::new("notas").join("clase.md").display().to_string();
         app.document.source_identity = None;
         assert!(!app.document.is_untitled());
         assert_eq!(app.document.display_name(), "clase.md");
@@ -27936,7 +27934,7 @@ let x = 1;
     /// Una carpeta de apuntes de prueba con la nota `existe.md` ya indexada.
     fn carpeta_de_apuntes() -> (App, PathBuf) {
         let carpeta = std::env::temp_dir().join(format!(
-            "visor-md-enlaces-{}-{}",
+            "emdium-enlaces-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));
@@ -28036,7 +28034,7 @@ let x = 1;
     #[test]
     fn un_backlink_trae_la_linea_de_la_mencion_acotada() {
         let carpeta = std::env::temp_dir().join(format!(
-            "visor-md-backlinks-{}-{}",
+            "emdium-backlinks-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));
@@ -28080,7 +28078,7 @@ La idea sale de [[Destino]] y sigue {larga}
     #[test]
     fn el_arbol_abre_con_la_nota_actual_elegida_y_sus_carpetas_abiertas() {
         let carpeta = std::env::temp_dir().join(format!(
-            "visor-md-arbol-{}-{}",
+            "emdium-arbol-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));
@@ -28152,7 +28150,7 @@ La idea sale de [[Destino]] y sigue {larga}
     /// pruebas, descrito como lo describiría el almacén.
     fn copia_huerfana(titulo: &str, origen: &str, texto: &str) -> (recovery::Orphan, PathBuf) {
         let carpeta = std::env::temp_dir().join(format!(
-            "visor-md-huerfana-{}-{}",
+            "emdium-huerfana-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));
@@ -28219,7 +28217,7 @@ reservar hotel
         texto: &str,
     ) -> (recovery::Orphan, PathBuf) {
         let carpeta = std::env::temp_dir().join(format!(
-            "visor-md-huerfana-{}-{}",
+            "emdium-huerfana-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));
@@ -28238,7 +28236,7 @@ reservar hotel
 
     fn archivo_de_apuntes(texto: &str) -> (PathBuf, PathBuf, String) {
         let carpeta = std::env::temp_dir().join(format!(
-            "visor-md-origen-{}-{}",
+            "emdium-origen-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));
@@ -28252,7 +28250,7 @@ reservar hotel
         (carpeta, ruta, huella)
     }
 
-    const BLOQUE_ANOTACIONES: &str = "<!-- visor-md:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
+    const BLOQUE_ANOTACIONES: &str = "<!-- emdium:anotaciones v1\nfrase\n{\"id\":\"a1\",\"tipo\":\"leyenda\",\"color\":\"rosa\"}\n-->";
 
     fn documento_con_anotaciones(cuerpo: &str) -> DocumentState {
         let texto = format!(
@@ -28291,7 +28289,7 @@ reservar hotel
         assert_eq!(original.source.to_string(), "# Título\n\ntexto\n");
         // Lo que se guarda en la copia y en el registro del gancho de pánico.
         let copia = original.full_text();
-        assert!(copia.contains("visor-md:anotaciones"));
+        assert!(copia.contains("emdium:anotaciones"));
         assert_eq!(original.full_snapshot().to_string(), copia);
         let restaurado = recovered_document(copia).unwrap();
         assert_eq!(restaurado.source.to_string(), "# Título\n\ntexto\n");
@@ -28893,7 +28891,7 @@ texto de estudio
         );
         let cuerpo = app.source.to_string();
         let pdf = pdf_de(&cuerpo, &StudyRanges::new());
-        assert!(!pdf.contains("visor-md"));
+        assert!(!pdf.contains(":anotaciones"));
         assert!(!pdf.contains("anotaciones"));
     }
 
@@ -28963,7 +28961,7 @@ texto
 texto
 ",
         );
-        assert!(!app.source.to_string().contains("visor-md"));
+        assert!(!app.source.to_string().contains(":anotaciones"));
     }
 
     #[test]
@@ -29845,7 +29843,7 @@ codigo largo codigo largo
         assert!(!app.document.annotations_open);
         // El panel muestra las líneas del bloque y avisa si hay más.
         let texto = annotations_panel_text(BLOQUE_ANOTACIONES);
-        assert!(texto.contains("<!-- visor-md:anotaciones v1"));
+        assert!(texto.contains("<!-- emdium:anotaciones v1"));
         assert!(texto.ends_with("Solo lectura · Esc o clic en la línea para contraer"));
         let largo = format!("{}\n{}", "linea\n".repeat(30), "fin");
         assert!(annotations_panel_text(&largo).contains("… y 20 líneas más"));
@@ -30321,8 +30319,7 @@ agregado por otro programa
 
     #[test]
     fn un_archivo_enviado_por_otra_ventana_se_abre_aqui_y_el_latido_se_renueva() {
-        let raiz =
-            std::env::temp_dir().join(format!("visor-md-app-ventanas-{}", std::process::id()));
+        let raiz = std::env::temp_dir().join(format!("emdium-app-ventanas-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         let archivo = raiz.join("enviado.md");
         fs::create_dir_all(&raiz).unwrap();
@@ -30387,7 +30384,7 @@ agregado por otro programa
 
     #[test]
     fn mover_una_pestana_guardada_a_otra_ventana_la_envia_y_la_cierra_aqui() {
-        let raiz = std::env::temp_dir().join(format!("visor-md-mover-{}", std::process::id()));
+        let raiz = std::env::temp_dir().join(format!("emdium-mover-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         fs::create_dir_all(&raiz).unwrap();
         let archivo = raiz.join("nota.md");
@@ -30442,7 +30439,7 @@ agregado por otro programa
 
     #[test]
     fn mover_la_ultima_pestana_cierra_la_ventana_y_lo_sin_guardar_se_pide_guardar() {
-        let raiz = std::env::temp_dir().join(format!("visor-md-mover2-{}", std::process::id()));
+        let raiz = std::env::temp_dir().join(format!("emdium-mover2-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         fs::create_dir_all(&raiz).unwrap();
         let archivo = raiz.join("sola.md");
@@ -30469,7 +30466,7 @@ agregado por otro programa
 
     #[test]
     fn una_pestana_sin_guardar_viaja_a_otra_ventana_y_el_origen_la_cierra_al_confirmar() {
-        let raiz = std::env::temp_dir().join(format!("visor-md-traspaso-{}", std::process::id()));
+        let raiz = std::env::temp_dir().join(format!("emdium-traspaso-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         fs::create_dir_all(&raiz).unwrap();
         let mut origen = App::for_tests(NIGHT);
@@ -30511,7 +30508,7 @@ sin guardar",
 
     #[test]
     fn si_la_pestana_cambia_mientras_se_mueve_el_origen_no_la_cierra() {
-        let raiz = std::env::temp_dir().join(format!("visor-md-traspaso2-{}", std::process::id()));
+        let raiz = std::env::temp_dir().join(format!("emdium-traspaso2-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         fs::create_dir_all(&raiz).unwrap();
         let mut origen = App::for_tests(NIGHT);
@@ -30537,7 +30534,7 @@ sin guardar",
 
     #[test]
     fn soltar_una_pestana_fuera_de_la_ventana_la_manda_a_la_ventana_de_debajo() {
-        let raiz = std::env::temp_dir().join(format!("visor-md-sacar-{}", std::process::id()));
+        let raiz = std::env::temp_dir().join(format!("emdium-sacar-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         fs::create_dir_all(&raiz).unwrap();
         let archivo = raiz.join("fuera.md");
@@ -30898,6 +30895,10 @@ sin guardar",
     }
 
     #[test]
+    #[cfg_attr(
+        not(windows),
+        ignore = "las coordenadas suponen la barra propia de Windows"
+    )]
     fn las_barras_separan_documento_de_formato_y_navegacion() {
         assert_eq!(
             toolbar_action_at(30.0, 12.0, 900.0, DocumentMode::Reading),
@@ -31840,7 +31841,7 @@ sin guardar",
         ] {
             assert!(!text.contains(forbidden), "{forbidden}");
         }
-        if let Some(path) = std::env::var_os("VISOR_PDF_OUT") {
+        if let Some(path) = std::env::var_os("EMDIUM_PDF_OUT") {
             std::fs::write(path, &bytes).expect("se escribe la muestra");
         }
 
@@ -32551,7 +32552,7 @@ Segundo parrafo.
     #[test]
     fn dos_rutas_equivalentes_no_crean_pestanas_duplicadas() {
         let root = std::env::temp_dir().join(format!(
-            "visor-md-tabs-{}-{}",
+            "emdium-tabs-{}-{}",
             std::process::id(),
             NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed)
         ));

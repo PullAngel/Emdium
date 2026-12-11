@@ -4,7 +4,7 @@ Actualizada: 2026-09-01. Esta auditoría revisa la experiencia observable y las
 fronteras implementadas de edición, índice documental y carpetas de trabajo.
 Complementa [`design-audit.md`](design-audit.md): aquel documento trata la
 coherencia visual global; este trata los flujos de trabajo que una persona debe
-poder descubrir, entender y repetir sin convertir Visor MD en un IDE.
+poder descubrir, entender y repetir sin convertir Emdium en un IDE.
 
 ## Veredicto breve
 

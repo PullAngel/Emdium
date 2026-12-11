@@ -2,7 +2,7 @@
 
 ## Principio
 
-Visor MD funciona offline. Abrir, leer, editar, buscar y navegar una bóveda local
+Emdium funciona offline. Abrir, leer, editar, buscar y navegar una bóveda local
 no requieren cuenta ni Internet.
 
 Conectividad tiene dos significados distintos:
@@ -29,7 +29,7 @@ La ausencia de red se comprueba observando sockets en tests.
 ## Enlaces web
 
 Un clic explícito sobre `http` o `https` delega la apertura al navegador del
-sistema. Visor MD no representa la página.
+sistema. Emdium no representa la página.
 
 Antes del clic debe ser posible conocer el destino real. El hipervínculo se
 distingue en azul, tiene estados de foco y no usa texto de seguridad controlado
@@ -79,7 +79,7 @@ La integración usa el formato común del filesystem:
 - frontmatter y etiquetas elegidos;
 - adjuntos locales permitidos.
 
-No requiere API, cuenta o plugin de Obsidian. Visor MD abre una bóveda existente
+No requiere API, cuenta o plugin de Obsidian. Emdium abre una bóveda existente
 sin migrarla.
 
 Confiar temporalmente en la bóveda permite indexar y navegar dentro de su raíz.
@@ -90,7 +90,7 @@ No habilita scripts, red o acceso externo.
 La compatibilidad principal ocurre mediante archivos Markdown que Git puede
 versionar sin ruido.
 
-Visor MD no necesita token de GitHub para leer o editar un checkout local. Abrir
+Emdium no necesita token de GitHub para leer o editar un checkout local. Abrir
 una página de GitHub usa el navegador tras clic explícito. Clonar, pull, push y
 credenciales quedan fuera del núcleo salvo una decisión futura separada.
 
@@ -99,7 +99,7 @@ El guardado debe evitar reformatos masivos que oculten el cambio real en un diff
 ## Servicios de sincronización
 
 OneDrive, Dropbox, Syncthing, Git u otras herramientas pueden sincronizar la
-carpeta por fuera de Visor MD. La app las ve como filesystem local.
+carpeta por fuera de Emdium. La app las ve como filesystem local.
 
 Debe tolerar:
 
@@ -110,7 +110,7 @@ Debe tolerar:
 - latencia de rutas UNC o proveedores cloud.
 
 No afirmar que los datos permanecen en el equipo si el usuario eligió una carpeta
-sincronizada. Visor MD no realiza el envío, pero el proveedor puede hacerlo.
+sincronizada. Emdium no realiza el envío, pero el proveedor puede hacerlo.
 
 ## Sidecars
 
@@ -130,7 +130,7 @@ declara:
 - cómo se cancela;
 - qué evidencia lo prueba.
 
-No hay componente de IA previsto para Visor MD.
+No hay componente de IA previsto para Emdium.
 
 ## Matriz de acciones
 

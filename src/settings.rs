@@ -53,7 +53,7 @@ pub(crate) struct Settings {
     /// Abrir un archivo desde fuera (el Explorador, otra aplicación) en la
     /// ventana que ya está abierta, y no en una nueva.
     pub(crate) open_external_in_existing: bool,
-    /// La bienvenida ya ofreció registrar Visor MD en «Abrir con»: no insiste.
+    /// La bienvenida ya ofreció registrar Emdium en «Abrir con»: no insiste.
     pub(crate) file_types_offered: bool,
     /// Orden del árbol de archivos de la carpeta de apuntes (0 a 3; ver
     /// `TreeSort` en `main.rs`). Un valor desconocido vuelve al orden por nombre.
@@ -127,11 +127,44 @@ impl Settings {
     }
 }
 
+/// Lo que el programa guardaba en la carpeta de Visor MD, su nombre anterior.
+const DATOS_ANTERIORES: [&str; 4] = ["settings-v1.conf", "recovery", "ventanas", "buzon"];
+
+/// Carpeta de datos del programa dentro de `base`. Trae de la carpeta anterior
+/// lo que todavía no exista en la nueva, para conservar ajustes y
+/// recuperaciones. Si algo no se puede mover (por ejemplo, lo tiene abierto la
+/// versión anterior) deshace lo movido y se sigue usando la carpeta anterior.
+pub(crate) fn data_dir(base: &Path) -> PathBuf {
+    let actual = base.join("Emdium");
+    let anterior = base.join("VisorMD");
+    let mut movidos = Vec::new();
+    for nombre in DATOS_ANTERIORES {
+        let (origen, destino) = (anterior.join(nombre), actual.join(nombre));
+        if !origen.exists() || destino.exists() {
+            continue;
+        }
+        if fs::create_dir_all(&actual).is_err() || fs::rename(&origen, &destino).is_err() {
+            for (origen, destino) in movidos {
+                let _ = fs::rename(destino, origen);
+            }
+            return anterior;
+        }
+        movidos.push((origen, destino));
+    }
+    actual
+}
+
 fn settings_path() -> PathBuf {
-    let base = std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .unwrap_or_else(std::env::temp_dir);
-    base.join("VisorMD").join("settings-v1.conf")
+    // Las pruebas no tocan los ajustes reales de quien las corre.
+    #[cfg(test)]
+    return std::env::temp_dir().join(format!("emdium-ajustes-prueba-{}.conf", std::process::id()));
+    #[cfg(not(test))]
+    {
+        let base = std::env::var_os("LOCALAPPDATA")
+            .map(PathBuf::from)
+            .unwrap_or_else(std::env::temp_dir);
+        data_dir(&base).join("settings-v1.conf")
+    }
 }
 
 fn load_from(path: &Path) -> Result<Settings, std::io::Error> {
@@ -331,7 +364,7 @@ mod tests {
 
     fn temp_file() -> PathBuf {
         std::env::temp_dir().join(format!(
-            "visor-md-settings-{}-{}.conf",
+            "emdium-settings-{}-{}.conf",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -512,5 +545,26 @@ mod tests {
             settings.document_mode(Path::new("nota-135.md")),
             Some(DocumentModePreference::Reading)
         );
+    }
+}
+
+#[cfg(test)]
+mod pruebas_carpeta {
+    use super::*;
+
+    #[test]
+    fn los_datos_de_visor_md_pasan_aunque_la_carpeta_nueva_ya_exista() {
+        let base = std::env::temp_dir().join(format!("emdium-carpeta-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(base.join("VisorMD").join("recovery")).unwrap();
+        fs::create_dir_all(base.join("Emdium")).unwrap();
+        fs::write(base.join("VisorMD").join("settings-v1.conf"), "x").unwrap();
+        let carpeta = data_dir(&base);
+        assert_eq!(carpeta, base.join("Emdium"));
+        assert!(carpeta.join("settings-v1.conf").is_file());
+        assert!(carpeta.join("recovery").is_dir());
+        assert!(!base.join("VisorMD").join("recovery").exists());
+        assert_eq!(data_dir(&base), carpeta);
+        fs::remove_dir_all(&base).unwrap();
     }
 }

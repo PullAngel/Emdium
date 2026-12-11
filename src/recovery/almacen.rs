@@ -532,7 +532,7 @@ mod pruebas {
 
     fn raiz() -> PathBuf {
         let raiz = std::env::temp_dir().join(format!(
-            "visor-md-almacen-{}-{}",
+            "emdium-almacen-{}-{}",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));

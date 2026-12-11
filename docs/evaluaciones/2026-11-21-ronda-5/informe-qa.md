@@ -1,4 +1,4 @@
-# Informe de QA manual de UI/UX · Visor MD (versión de prueba)
+# Informe de QA manual de UI/UX · Emdium (versión de prueba)
 
 Evaluación del 21 de noviembre de 2026. Todo lo descrito fue observado en la app en ejecución (copia `qa`); capturas en `C:\Dev\archivo\eval-ronda-5\qa\capturas\`.
 
@@ -6,7 +6,7 @@ Evaluación del 21 de noviembre de 2026. Todo lo descrito fue observado en la ap
 
 **Calificación UX: 7,5 / 10.**
 
-Visor MD es una app coherente, liviana y con identidad visual clara («Papel y tinta»). Lo más sólido: tipografía de lectura, contraste en ambos temas, menús con atajos y agrupados, diálogos de cierre bien redactados, paletas y tooltips con atajos, teclado (F6, flechas, Tab) funcional con foco visible. Lo más débil: algunas funciones no se descubren o se comunican con jerga (Markdown crudo, «Estudio»), la barra de pestañas se vuelve ilegible con muchas pestañas o en 640 px, y hay varias inconsistencias menores de estados (hover de Copiar, foco, dobles resaltados, panel flotante desbordado).
+Emdium es una app coherente, liviana y con identidad visual clara («Papel y tinta»). Lo más sólido: tipografía de lectura, contraste en ambos temas, menús con atajos y agrupados, diálogos de cierre bien redactados, paletas y tooltips con atajos, teclado (F6, flechas, Tab) funcional con foco visible. Lo más débil: algunas funciones no se descubren o se comunican con jerga (Markdown crudo, «Estudio»), la barra de pestañas se vuelve ilegible con muchas pestañas o en 640 px, y hay varias inconsistencias menores de estados (hover de Copiar, foco, dobles resaltados, panel flotante desbordado).
 
 **Cinco problemas principales**
 
@@ -18,7 +18,7 @@ Visor MD es una app coherente, liviana y con identidad visual clara («Papel y t
 
 ## 2. Alcance y entorno
 
-- App: Visor MD, copia `qa`, perfil limpio. Única fuente: hoja de requerimientos y la interfaz (no se leyó código ni documentación del proyecto).
+- App: Emdium, copia `qa`, perfil limpio. Única fuente: hoja de requerimientos y la interfaz (no se leyó código ni documentación del proyecto).
 - Control exclusivamente con `ui.ps1` (sin mouse/teclado reales). Sin Ctrl/Alt/Shift: los atajos con modificador se verificaron solo por su presencia en la interfaz (tooltips, menús).
 - Tamaños: 1100×720, 640×480 y maximizada (1366×738). Temas: noche (inicio) y día.
 - Material: `manual-largo.md` (49 títulos), `inicio.md`, `historia.md`, carpeta `apuntes` (con subcarpeta `biologia`). Se creó `nuevo.md` y se exportaron `manual.pdf` y `manual2.pdf` en `qa\apuntes\`.

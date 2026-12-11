@@ -1,4 +1,4 @@
-# Informe de usabilidad: Visor MD (ronda 5), por Lucía
+# Informe de usabilidad: Emdium (ronda 5), por Lucía
 
 Participante: Lucía, 21 años, estudiante de Biología. Primera vez con la app. Capturas en `C:\Dev\archivo\eval-ronda-5\usuario\capturas\`. Una sola pasada, ventana de 1280x720.
 
@@ -17,10 +17,10 @@ Participante: Lucía, 21 años, estudiante de Biología. Primera vez con la app.
 
 Captura: `00.png`.
 
-- **¿Qué es?** «Una app para abrir y escribir notas, tipo Word pero más simple. Dice Visor MD y "apuntes", así que es para notas.»
+- **¿Qué es?** «Una app para abrir y escribir notas, tipo Word pero más simple. Dice Emdium y "apuntes", así que es para notas.»
 - **¿Qué se puede hacer?** «Abrir una carpeta de apuntes, abrir un archivo o hacer un apunte nuevo. Y hay Leer, Editar y Comparar.»
 - **¿Qué llama la atención?** «Los tres botones grandes del medio, que se entienden de una. El color verde oscuro es lindo.»
-- **¿Qué no entiendo?** «Qué es "Markdown" o "Comparar". Los dibujitos de arriba, que son muchos y no sé para qué sirven. "Ctrl+Shift+O" no me dice nada. "Abrir tus archivos .md con Visor MD · Configurar" parece letra chica de otra cosa.»
+- **¿Qué no entiendo?** «Qué es "Markdown" o "Comparar". Los dibujitos de arriba, que son muchos y no sé para qué sirven. "Ctrl+Shift+O" no me dice nada. "Abrir tus archivos .md con Emdium · Configurar" parece letra chica de otra cosa.»
 
 ## 3. Tabla de tareas
 

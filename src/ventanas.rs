@@ -304,11 +304,10 @@ fn default_root() -> Option<PathBuf> {
     // Las pruebas nunca tocan la carpeta real de la persona.
     #[cfg(test)]
     return Some(
-        std::env::var_os("VISOR_TEST_WINDOWS_ROOT")
+        std::env::var_os("EMDIUM_TEST_WINDOWS_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(|| {
-                std::env::temp_dir()
-                    .join(format!("visor-md-ventanas-prueba-{}", std::process::id()))
+                std::env::temp_dir().join(format!("emdium-ventanas-prueba-{}", std::process::id()))
             }),
     );
     #[cfg(not(test))]
@@ -323,7 +322,7 @@ fn default_root() -> Option<PathBuf> {
                     .filter(|path| path.is_absolute())
                     .map(|home| home.join(".local").join("state"))
             })?;
-        Some(base.join("VisorMD"))
+        Some(crate::settings::data_dir(&base))
     }
 }
 
@@ -333,7 +332,7 @@ mod pruebas {
 
     fn raiz(nombre: &str) -> PathBuf {
         let raiz =
-            std::env::temp_dir().join(format!("visor-md-ventanas-{nombre}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("emdium-ventanas-{nombre}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&raiz);
         raiz
     }

@@ -1,4 +1,4 @@
-//! Diálogos propios de Visor MD.
+//! Diálogos propios de Emdium.
 //!
 //! Reemplazan los cuadros nativos de Sí/No: cada botón nombra la acción que
 //! ejecuta y Escape siempre elige la opción que conserva el trabajo. El modelo
@@ -94,12 +94,12 @@ impl Dialog {
         }
     }
 
-    /// Ofrece agregar Visor MD a «Abrir con». Windows no deja que un programa se
+    /// Ofrece agregar Emdium a «Abrir con». Windows no deja que un programa se
     /// declare el predeterminado: tras registrar se abre Configuración.
     pub(crate) fn file_types() -> Self {
         Self::new(
-            "¿Abrir tus archivos con Visor MD?",
-            "Se agrega Visor MD a «Abrir con» para Markdown (.md .markdown .mdown .mkdn), texto (.txt) y otros formatos de texto (.json .yaml .yml .toml .csv). Después se abre Configuración: ahí elegís Visor MD como predeterminado.",
+            "¿Abrir tus archivos con Emdium?",
+            "Se agrega Emdium a «Abrir con» para Markdown (.md .markdown .mdown .mkdn), texto (.txt) y otros formatos de texto (.json .yaml .yml .toml .csv). Después se abre Configuración: ahí elegís Emdium como predeterminado.",
             vec![
                 button("Quitar", DialogChoice::RemoveFileTypes, ButtonTone::Neutral),
                 button(
@@ -120,7 +120,7 @@ impl Dialog {
     pub(crate) fn recovery_privacy() -> Self {
         Self::new(
             "Recuperación activada",
-            "Visor MD guarda una copia de lo que no guardaste en tu perfil de usuario, para recuperarlo tras un cierre inesperado. La copia es texto sin cifrar, no reemplaza a Guardar y nunca se escribe dentro de tu carpeta de apuntes.",
+            "Emdium guarda una copia de lo que no guardaste en tu perfil de usuario, para recuperarlo tras un cierre inesperado. La copia es texto sin cifrar, no reemplaza a Guardar y nunca se escribe dentro de tu carpeta de apuntes.",
             vec![button(
                 "Entendido",
                 DialogChoice::AcknowledgeRecovery,
@@ -175,9 +175,9 @@ impl Dialog {
 
     pub(crate) fn external_change(dirty: bool) -> Self {
         let body = if dirty {
-            "El archivo cambió fuera de Visor MD mientras tenías cambios sin guardar. Si recargás, tu versión queda en una recuperación antes de reemplazarla."
+            "El archivo cambió fuera de Emdium mientras tenías cambios sin guardar. Si recargás, tu versión queda en una recuperación antes de reemplazarla."
         } else {
-            "El archivo cambió fuera de Visor MD. Podés recargar la versión nueva o seguir con la que ves ahora."
+            "El archivo cambió fuera de Emdium. Podés recargar la versión nueva o seguir con la que ves ahora."
         };
         Self::new(
             "El archivo cambió en el disco",
@@ -294,7 +294,7 @@ impl Dialog {
             "La recuperación está desactivada: si cerrás sin guardar, esos cambios se pierden."
         };
         Self::new(
-            "¿Cerrar Visor MD?",
+            "¿Cerrar Emdium?",
             format!("{intro}\n{list}\n\n{consequence}"),
             vec![
                 button(
@@ -362,7 +362,7 @@ impl Dialog {
             )
         };
         Self::new(
-            "Visor MD no se cerró bien",
+            "Emdium no se cerró bien",
             body,
             vec![
                 button("Más tarde", DialogChoice::RestoreLater, ButtonTone::Neutral),

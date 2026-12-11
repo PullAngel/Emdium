@@ -9,7 +9,7 @@ decisión posterior lo reemplaza y este índice lo hace visible.
 | ADR | Estado | Nota |
 | --- | --- | --- |
 | 1 a 6 | Aceptados | Aplican con los límites actuales |
-| 7 | Reemplazado por ADR-21 | Visor MD no incorpora IA propia |
+| 7 | Reemplazado por ADR-21 | Emdium no incorpora IA propia |
 | 8 | Reemplazado por ADR-25 | Windows y Linux en v2.0, macOS futuro |
 | 9 | Reemplazado por ADR-20 | Sintaxis portable por defecto |
 | 10 a 13 | Aceptados | Requieren implementación y evidencia |
@@ -400,19 +400,19 @@ pueda releer el resultado.
 `==resaltado==`. Usar sidecar solo para estado que no se exprese limpiamente,
 como fechas de repaso.
 
-**Por qué.** El documento mantiene valor fuera de Visor MD. Evita un sistema de
+**Por qué.** El documento mantiene valor fuera de Emdium. Evita un sistema de
 anotaciones invisible para otras herramientas.
 
 **Restricción.** No crear sintaxis exclusiva. Los sidecars restantes son
 versionados, atómicos y detectan cambios de fuente.
 
-## ADR-21: Sin IA propia dentro de Visor MD
+## ADR-21: Sin IA propia dentro de Emdium
 
 **Contexto.** El ADR-7 y `inference.md` exploraban un componente local opcional.
 La dirección de producto se refinó: los usuarios trabajan con IA, pero no quieren
 otro chatbot ni un modelo integrado.
 
-**Decisión.** Visor MD no incorpora modelo local o remoto. Ofrece herramientas de
+**Decisión.** Emdium no incorpora modelo local o remoto. Ofrece herramientas de
 formato, copia, fragmentación, comparación y preparación de Markdown.
 
 **Por qué.** Mantiene privacidad, tamaño, superficie de ataque e identidad. La
@@ -622,7 +622,7 @@ documentos aporte una identidad de operación que pueda cancelarse correctamente
 pero Comrak no siempre informa una extensión que coincida con la sintaxis total
 de un enlace. Usar esos rangos para modificar la fuente podría retirar solo un
 destino y dejar corchetes o paréntesis inválidos. Re-serializar el AST completo
-resolvería una parte del problema a costa de reformatear sintaxis que Visor MD
+resolvería una parte del problema a costa de reformatear sintaxis que Emdium
 no reconoce.
 
 **Decisión.** El editor inicial modifica un buffer de fuente UTF-8 mediante
@@ -690,7 +690,7 @@ que lea el archivo sin conocer el formato. El diseño completo y su prueba con
 un archivo real están en `docs/diseno-anotaciones-2026-11-19.md` (D-45).
 
 **Decisión.** El texto del documento no se toca nunca. Las anotaciones viven en
-un único comentario HTML al final del `.md` (`<!-- visor-md:anotaciones v1 … -->`)
+un único comentario HTML al final del `.md` (`<!-- emdium:anotaciones v1 … -->`)
 con una frase fija que avisa que no es parte del texto y una línea JSON por
 anotación, anclada por cita y contexto (no por número de línea). El lector y el
 escritor son propios (`src/anotaciones.rs`, sin dependencias): JSON de un solo
@@ -727,3 +727,17 @@ contribución costaría fricción y revisión legal sin traer nada hoy.
 sentido de la OSI: no se debe llamar «código abierto». Si se abren las
 contribuciones, hay que agregar antes un acuerdo de contribución. Las
 dependencias y las fuentes embebidas conservan sus licencias.
+
+## ADR-41: El producto se llama Emdium
+
+**Decisión.** Visor MD v2 pasa a llamarse Emdium («Secure Markdown Study Vault»,
+«Bóveda Markdown segura para estudiar»): repositorio, paquete y ejecutable
+`emdium`.
+
+**Compatibilidad.** Se siguen leyendo los bloques `visor-md:anotaciones` de los
+documentos y las copias de recuperación `VISORMD-RECOVERY`; lo que se escribe usa
+el nombre nuevo. Los ajustes y las recuperaciones de `%LOCALAPPDATA%\VisorMD` pasan a
+`Emdium` al primer arranque, y al registrar «Abrir con» se retira el tipo `VisorMD.Document`.
+
+**Límite aceptado.** Una versión anterior no reconoce los bloques escritos por
+Emdium: los muestra como comentario y no los borra.

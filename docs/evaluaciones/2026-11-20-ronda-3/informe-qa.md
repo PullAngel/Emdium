@@ -1,4 +1,4 @@
-# Informe de QA manual de UI/UX: Visor MD
+# Informe de QA manual de UI/UX: Emdium
 
 Evaluación del 20 de noviembre de 2026. Fuentes: la hoja de requerimientos y la app en ejecución (copia `qa`). No se leyó código ni documentación del proyecto. Evidencias en `C:\Dev\archivo\eval-ronda-3\qa\capturas\`.
 
@@ -6,7 +6,7 @@ Evaluación del 20 de noviembre de 2026. Fuentes: la hoja de requerimientos y la
 
 **Calificación UX: 7,3 / 10.**
 
-Visor MD tiene una identidad visual coherente («Papel y tinta»), una lectura muy cómoda y un diálogo de cierre ejemplar. Las funciones centrales (abrir, leer, editar, comparar, buscar, carpeta, índice, copiar código, tareas) funcionan. Lo que baja la nota es la comunicación: casi todos los estados de la interfaz se explican con avisos que se repiten, varios paneles y barras tapan contenido, y hay inconsistencias entre modos que desorientan.
+Emdium tiene una identidad visual coherente («Papel y tinta»), una lectura muy cómoda y un diálogo de cierre ejemplar. Las funciones centrales (abrir, leer, editar, comparar, buscar, carpeta, índice, copiar código, tareas) funcionan. Lo que baja la nota es la comunicación: casi todos los estados de la interfaz se explican con avisos que se repiten, varios paneles y barras tapan contenido, y hay inconsistencias entre modos que desorientan.
 
 **Los 5 problemas principales**
 
@@ -18,7 +18,7 @@ Visor MD tiene una identidad visual coherente («Papel y tinta»), una lectura m
 
 ## 2. Alcance y entorno
 
-- App: Visor MD, copia `qa`, perfil limpio en cada arranque. Temas noche y día. Tamaños 640×480, 1100×720 y maximizada (la pantalla de la prueba da 1366×738).
+- App: Emdium, copia `qa`, perfil limpio en cada arranque. Temas noche y día. Tamaños 640×480, 1100×720 y maximizada (la pantalla de la prueba da 1366×738).
 - Archivos usados: `apuntes\inicio.md`, `historia.md`, `manual-largo.md` (49 títulos), `biologia\celula.md`, `fotosintesis.md`. Se crearon `prueba-qa.md` y `salida.pdf` dentro de `qa\apuntes`.
 - Aproximadamente 190 órdenes de interacción (clics, movimientos, teclas, rueda, capturas) y unas 150 capturas. Por debajo del rango pedido de 150 a 250 interacciones útiles en varios flujos secundarios (arrastrar para dividir, exportar a PDF a fondo, Ctrl+Z en edición larga).
 - Límites de la herramienta (no son hallazgos):
@@ -51,7 +51,7 @@ Visor MD tiene una identidad visual coherente («Papel y tinta»), una lectura m
 | R17 | Cumple | Cambio día/noche con el ícono sol/luna, y Ctrl+Shift+D. «Movimiento reducido» está en Vista y en la paleta. No se verificó el efecto de la opción. |
 | R18 | Cumple parcialmente | La chincheta tiene tooltip «Fijar la ventana encima de las demás» y se alterna. No se pudo comprobar que la ventana quede encima del resto (no hay otra ventana). Falta indicación visible de estado más fuerte (QA-20). |
 | R19 | Cumple parcialmente | Desde la paleta se exportó a PDF y se generó `salida.pdf` en la carpeta. No se vio aviso de confirmación 2,5 s después. No se abrió el PDF. |
-| R20 | Cumple | Diálogos «¿Guardar los cambios de «inicio.md»?» y «¿Cerrar Visor MD?» con tres botones nombrados. Esc elige la opción segura (el aviso dice «Seguís editando; no se cerró nada»). Foco inicial en Guardar y orden de Tab coherente (`dlg-cerrar.png`, `dlg-esc.png`, `dlg-cerrar-app.png`). |
+| R20 | Cumple | Diálogos «¿Guardar los cambios de «inicio.md»?» y «¿Cerrar Emdium?» con tres botones nombrados. Esc elige la opción segura (el aviso dice «Seguís editando; no se cerró nada»). Foco inicial en Guardar y orden de Tab coherente (`dlg-cerrar.png`, `dlg-esc.png`, `dlg-cerrar-app.png`). |
 | R21 | No verificable | Hay opción «Recuperación de cambios: activado ✓» y «Abrir recuperación». No se provocó un cierre brusco (prohibido tocar otros procesos). |
 | R22 | Cumple parcialmente | Barra con palabras, caracteres, modo y estado («guardado», «sin guardar», «nuevo»). Línea y columna aparecen solo en Editar y Comparar, no en Leer. Los conteos cambian entre modos (102 palabras en Leer y 107 en Editar para el mismo archivo) (QA-12). |
 | R23 | Cumple parcialmente | Tab recorre los enlaces del documento y muestra foco. F6 salta a la barra («Nuevo documento · Ctrl+N»). Los atajos se muestran en menús y tooltips. El foco visible es una caja tenue sobre los enlaces (QA-21). No se probaron los atajos con Ctrl. |

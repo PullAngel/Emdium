@@ -30,7 +30,7 @@ evidencia: se registra plataforma, escala, commit y resultado.
 
 ```powershell
 .\scripts\check.ps1
-& ".\target\release\visor-md.exe" ".\tests\fixtures\sprint1-visual.md"
+& ".\target\release\emdium.exe" ".\tests\fixtures\sprint1-visual.md"
 ```
 
 Registrar antes de comenzar:
@@ -103,7 +103,7 @@ Registrar antes de comenzar:
   actualización debe ser visible en la búsqueda posterior, sin crear archivos
   auxiliares en la carpeta ni tocar `.obsidian`.
 - Después de modificar el contenido de la carpeta desde otro programa, volver
-  a enfocar Visor MD. Si la marca del directorio cambió, debe avisar de forma
+  a enfocar Emdium. Si la marca del directorio cambió, debe avisar de forma
   discreta que `Ctrl+Shift+I` actualiza el índice. Es una ayuda visible, no un
   watcher ni una promesa de detectar todos los cambios de cada filesystem.
 - Abrir una nota que reciba enlaces desde dos o más notas de prueba y pulsar
@@ -167,7 +167,7 @@ Registrar antes de comenzar:
   texto. `Ctrl+Z`, `Ctrl+Y` y `Ctrl+Shift+Z` desde lectura actualizan la vista
   y conservan la posibilidad de volver a entrar en edición.
 - Para comprobar un conflicto de guardado, abrir una copia de la fixture,
-  editarla en Visor MD, modificarla también con un editor externo y pulsar
+  editarla en Emdium, modificarla también con un editor externo y pulsar
   `Ctrl+S`. Confirmar que el archivo externo no se sobrescribe y que el diálogo
   explica las tres acciones. Probar Cancelar; para Recargar, verificar que la
   recuperación queda disponible con `Ctrl+Shift+R`; para Guardar una copia,

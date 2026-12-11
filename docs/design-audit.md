@@ -90,7 +90,7 @@ aprobada parezca defectuosa en el tamaño inicial de la aplicación.
 
 Una captura posterior de la compilación release actual confirma que Windows sí
 está usando el chrome propio: los controles se dibujan dentro de la franja de
-Visor MD, no existe una segunda barra de título. La evidencia anterior mezclaba
+Emdium, no existe una segunda barra de título. La evidencia anterior mezclaba
 una captura de una ejecución previa y no justifica duplicar chrome ni controles.
 
 La misma captura detectó un defecto real distinto: el tamaño inicial de 900 ×

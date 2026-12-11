@@ -6,7 +6,7 @@
 
 use crate::dialog::DialogRect;
 
-pub(crate) const TITLE: &str = "Bienvenida a Visor MD";
+pub(crate) const TITLE: &str = "Bienvenida a Emdium";
 pub(crate) const BUTTON_LABELS: [&str; 3] =
     ["Abrir carpeta de apuntes", "Abrir archivo", "Nuevo apunte"];
 /// Lo que se dice a la derecha de cada botón, tenue.
@@ -23,8 +23,8 @@ const HINTS_GAP: f32 = 24.0;
 const HINTS_HEIGHT: f32 = 44.0;
 const LINK_GAP: f32 = 8.0;
 const LINK_HEIGHT: f32 = 24.0;
-/// La línea que ofrece abrir los archivos de texto con Visor MD (D-27, D-34).
-pub(crate) const FILE_TYPES_LINK: &str = "Abrir tus archivos .md con Visor MD · Configurar";
+/// La línea que ofrece abrir los archivos de texto con Emdium (D-27, D-34).
+pub(crate) const FILE_TYPES_LINK: &str = "Abrir tus archivos .md con Emdium · Configurar";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct WelcomeGeometry {

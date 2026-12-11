@@ -230,7 +230,7 @@ impl PdfBuilder {
         let encoded_title = encode_win_ansi(title).unwrap_or_default();
         objects.push(
             format!(
-                "<< /Title ({}) /Producer (Visor MD) >>",
+                "<< /Title ({}) /Producer (Emdium) >>",
                 escape_pdf_string(&encoded_title)
             )
             .into_bytes(),

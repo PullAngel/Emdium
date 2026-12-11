@@ -209,7 +209,7 @@ pub(crate) fn parse(block: Option<&str>) -> Result<Anotaciones, &'static str> {
         Some(raw) => match anotaciones::leer(raw) {
             Lectura::Entendido(anotaciones) => Ok(anotaciones),
             Lectura::Inerte(anotaciones::Inerte::VersionNueva(_)) => Err(
-                "Las anotaciones son de una versión más nueva de Visor MD: se conservan, pero no se pueden cambiar",
+                "Las anotaciones son de una versión más nueva de Emdium: se conservan, pero no se pueden cambiar",
             ),
             Lectura::Inerte(anotaciones::Inerte::Limites) => Err(
                 "El bloque de anotaciones es demasiado grande: se conserva, pero no se puede cambiar",
@@ -1160,7 +1160,7 @@ mod pruebas {
 
     #[test]
     fn un_bloque_de_version_nueva_no_se_puede_cambiar() {
-        assert!(parse(Some("<!-- visor-md:anotaciones v2\n-->")).is_err());
+        assert!(parse(Some("<!-- emdium:anotaciones v2\n-->")).is_err());
         assert_eq!(parse(None), Ok(Anotaciones::default()));
     }
 

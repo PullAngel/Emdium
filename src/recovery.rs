@@ -428,13 +428,11 @@ fn recovery_root() -> Option<PathBuf> {
     // Las pruebas nunca tocan la carpeta real de la persona.
     #[cfg(test)]
     return Some(
-        std::env::var_os("VISOR_TEST_RECOVERY_ROOT")
+        std::env::var_os("EMDIUM_TEST_RECOVERY_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(|| {
-                std::env::temp_dir().join(format!(
-                    "visor-md-recuperacion-prueba-{}",
-                    std::process::id()
-                ))
+                std::env::temp_dir()
+                    .join(format!("emdium-recuperacion-prueba-{}", std::process::id()))
             }),
     );
     #[cfg(not(test))]
@@ -449,7 +447,7 @@ fn recovery_root() -> Option<PathBuf> {
                     .filter(|path| path.is_absolute())
                     .map(|home| home.join(".local").join("state"))
             })?;
-        Some(base.join("VisorMD").join("recovery"))
+        Some(crate::settings::data_dir(&base).join("recovery"))
     }
 }
 
@@ -542,7 +540,7 @@ mod tests {
 
     fn temporal() -> PathBuf {
         let dir = std::env::temp_dir().join(format!(
-            "visor-md-recovery-{}-{}",
+            "emdium-recovery-{}-{}",
             std::process::id(),
             random_hex()
         ));
@@ -785,7 +783,7 @@ mod tests {
     #[test]
     fn morir_el_proceso_deja_la_copia_recuperable_y_la_sesion_huerfana() {
         let raiz = std::env::temp_dir().join(format!(
-            "visor-md-muerte-{}-{}",
+            "emdium-muerte-{}-{}",
             std::process::id(),
             random_hex()
         ));
@@ -798,7 +796,7 @@ mod tests {
                 "--nocapture",
                 "--test-threads=1",
             ])
-            .env("VISOR_TEST_RECOVERY_ROOT", &raiz)
+            .env("EMDIUM_TEST_RECOVERY_ROOT", &raiz)
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
             .spawn()
