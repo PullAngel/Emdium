@@ -752,6 +752,19 @@ const PANE_HEADER_MODE_MIN_WIDTH: f32 = 330.0;
 const SPLIT_NEW_DOCUMENT: u64 = u64::MAX;
 const SPLIT_OPEN_FILE: u64 = u64::MAX - 1;
 
+/// Icono de la ventana y, en Windows, el de la barra de tareas. Los píxeles los
+/// genera `scripts/generate-icon.py`; el del ejecutable lo incrusta `build.rs`.
+fn with_app_icons(attrs: winit::window::WindowAttributes) -> winit::window::WindowAttributes {
+    let icon = |rgba: &[u8], side| winit::window::Icon::from_rgba(rgba.to_vec(), side, side).ok();
+    let attrs = attrs.with_window_icon(icon(include_bytes!("../assets/icon/emdium-64.rgba"), 64));
+    #[cfg(target_os = "windows")]
+    let attrs = {
+        use winit::platform::windows::WindowAttributesExtWindows;
+        attrs.with_taskbar_icon(icon(include_bytes!("../assets/icon/emdium-256.rgba"), 256))
+    };
+    attrs
+}
+
 /// Windows recibe chrome propio para realizar la dirección visual aprobada. En
 /// otras plataformas se conserva el chrome nativo hasta tener el mismo nivel
 /// de integración y accesibilidad comprobado.
@@ -10901,6 +10914,7 @@ impl ApplicationHandler<AppEvent> for App {
                 MIN_WINDOW_HEIGHT,
             ))
             .with_decorations(!custom_window_chrome_enabled());
+        let attrs = with_app_icons(attrs);
         let t = Instant::now();
         let window = match event_loop.create_window(attrs) {
             Ok(window) => Rc::new(window),
